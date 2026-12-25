@@ -4,9 +4,26 @@ Kontextdatei für Claude Code. Vor jeder Aufgabe lesen. Verbindlich.
 
 ---
 
+## 0. Stand heute (geht bei Widerspruch allem anderen vor)
+
+Geprüft am Code, 25.12.2026. Ältere Abschnitte in `docs/01-spezifikation.md` und
+`docs/02-build-plan.md` beschreiben teils noch die erste, weisse Fassung.
+
+- **Zwei Seiten:** düster (Standard, `/`) und farbig (`/color`). Düster ist fast
+  schwarz mit hartem Korn (`korn-hart.png`), farbig ist hell und warm.
+- **Hosting:** GitHub Pages über GitHub Actions, Domain `hey.hu-wy.ch`.
+  `main` ist live, `feature` ist die Vorschau unter `/feature`.
+- **Pflege der Bilder:** eigenes Werkzeug unter `/admin`. Sveltia ist nur Rückfall
+  unter `/admin/cms`, der Login-Dienst dazu liegt in `huwy7/sveltia-cms-auth`.
+- **JavaScript gibt es an drei Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild.
+- **Schriften:** Anton (düster), Caprasimo (farbig), Commit Mono nur am Tor.
+- **Offene Wünsche:** `docs/feature-checkliste.md`.
+
+---
+
 ## 1. Was hier gebaut wird
 
-Ein Fotografie-Portfolio. Eine Person, drei Bildserien, rund 30 Bilder. Statische
+Ein Fotografie-Portfolio. Eine Person, wenige Bildserien, rund 30 Bilder. Statische
 Website, deutschsprachig, keine Anwendungslogik.
 
 **Das einzige Ziel der Seite:** Besucher sehen die Bilder gross, schnell und ohne
@@ -23,16 +40,14 @@ Ablenkung. Sonst nichts.
 > bleiben überholt.
 >
 > **Zugangs-Tor (Platzhalter):** Vor der Seite liegt ein clientseitiges Passwort-Tor
-> (zweite bewusste Client-JS-Ausnahme neben dem Cursor). Es ist **kein echter
+> (bewusste Client-JS-Ausnahme, siehe Regel 2). Es ist **kein echter
 > Schutz** — auf einer statischen Seite bleiben die Bilder unter ihren URLs
 > öffentlich abrufbar. Details und der Weg zu echtem Schutz: `docs/zugang.md`.
 >
 > **Vollbild-Ansicht (Lightbox):** Serienbilder sind anklickbar und öffnen sich
 > im Vollbild auf **weisser Fläche** (maximale Konzentration aufs Bild); schliessen
-> per ✕ oben rechts oder Klick auf die weisse Fläche. Bewusst als **reines CSS**
-> gebaut (`:target`, kein JavaScript, keine Bibliothek) — damit steht es nicht im
-> Widerspruch zu Regel 1 („kein Lightbox-**Plugin**"); die Funktion selbst ist eine
-> Entscheidung des Betreibers.
+> per ✕ oben rechts. Öffnen und Schliessen laufen über `:target`, das Blättern über
+> ein eigenes kleines Skript in `Serie.astro`. Keine Bibliothek (Regel 1).
 
 ### Nicht-Ziele
 
@@ -40,12 +55,12 @@ Diese Dinge werden **nicht** gebaut. Nicht vorschlagen, nicht vorbereiten, keine
 Platzhalter dafür anlegen:
 
 - Shop, Warenkorb, Preisliste, Print-Verkauf
-- Kundengalerien, Login, Passwortschutz
+- Kundengalerien, Login, echter Passwortschutz (das Zugangs-Tor ist nur optisch)
 - Blog, News, Tagebuch
 - Kontaktformular (bewusste Entscheidung — es gibt kein Backend)
 - Newsletter, Analytics, Cookie-Banner, Consent-Manager
 - Mehrsprachigkeit, i18n-Setup, Sprachumschalter
-- Dark Mode
+- Automatischer Dark Mode nach Systemeinstellung (düster/farbig wählt der Besucher)
 - Suche, Filter, Tags, Kategorien
 - Korn-/Rausch-/Textur-Overlay über den **Bildern** (der körnige, dunkle
   **Hintergrund** ist dagegen gewollt — siehe Abschnitt 1a)
@@ -87,8 +102,8 @@ liegt ein **weisser Rahmen (Passepartout)** um jedes Bild — der Rahmen ist Chr
 der bleibt Nicht-Ziel).
 
 > **Entscheidung getroffen — die Seite geht dunkel.** Hintergrund ist
-> **near-black mit kräftigem Korn** (`public/korn.png` + dezente Vignette,
-> `global.css body::before`), Text hell, Bilder mit **weissem Passepartout**.
+> **near-black mit kräftigem Korn** (`public/korn-hart.png` + Vignette,
+> `global.css`), Text hell, Bilder mit **weissem Passepartout**.
 > Damit ist die frühere „weiss, ruhig"-Doktrin (Spezifikation 1, Regel 6)
 > überholt. Auch der Nicht-Ziel-Punkt „Korn-/Textur-Overlay" ist bewusst
 > aufgehoben — **aber nur für den Hintergrund**. Über die **Bilder** kommt
@@ -106,7 +121,6 @@ Auftreten einmal nachfragen — nicht erfinden, nicht raten:
 |---|---|
 | ~~`TODO_NAME`~~ | **Festgelegt: `nicolas huwyler - portfolio`.** Steht in Tab-Titeln, `og:site_name` und der unsichtbaren `h1`. Auf der Seite selbst nicht sichtbar — die Kopfzeile trägt keine Wortmarke. |
 | ~~`TODO_DOMAIN`~~ | **Festgelegt: `hey.hu-wy.ch`** (`astro.config.mjs` und `public/CNAME`). Ausgeliefert über GitHub Pages, nicht Cloudflare. |
-| `TODO_MAIL` | Kontakt-Mailadresse |
 | `TODO_SERIEN` | Titel und Jahr der Serien |
 
 ---
@@ -120,8 +134,8 @@ Auftreten einmal nachfragen — nicht erfinden, nicht raten:
 | Styling | Vanilla CSS mit Custom Properties | Bei sechs Seiten ist ein Utility-Framework nur Konfigurationsaufwand |
 | Content | Astro Content Collections, Markdown | |
 | Bilder | `astro:assets` | |
-| CMS | Sveltia CMS | Git-basiert, kein Backend, Browser-Oberfläche |
-| Hosting | Cloudflare Pages, Build aus GitHub | |
+| Bildpflege | Eigenes Werkzeug unter `/admin`, Sveltia CMS als Rückfall unter `/admin/cms` | Git-basiert, kein Backend |
+| Hosting | GitHub Pages, Build über GitHub Actions | Domain `hey.hu-wy.ch`, siehe `docs/deployment.md` |
 
 **Falls eine dieser Entscheidungen im Weg steht:** melden und begründen, nicht
 eigenmächtig ersetzen.
@@ -133,10 +147,9 @@ eigenmächtig ersetzen.
 1. **Keine neue Dependency ohne Rückfrage.** Ausnahmen: nichts. Auch keine
    Utility-Bibliothek, kein Icon-Paket, kein Animationsframework, kein Lightbox-Plugin.
 2. **Kein React, Vue, Svelte, Solid, keine Astro-Islands.** Die ausgelieferte Seite
-   enthält grundsätzlich kein clientseitiges JavaScript. **Einzige erlaubte Ausnahme:**
-   ein einzelnes, framework-freies Vanilla-Skript für den invertierten Cursor
-   (Abschnitt 4a). Es ist reine Progressive Enhancement — ohne JavaScript funktioniert
-   die Seite vollständig und unverändert.
+   enthält grundsätzlich kein clientseitiges JavaScript. **Erlaubte Ausnahmen**, alle
+   als eigenes Vanilla-Skript ohne Framework: Cursor (Abschnitt 4a), Zugangs-Tor und
+   Galerie/Vollbild. Weitere nur nach Rückfrage.
 3. **Jedes Bild läuft über `astro:assets`.** Nie ein rohes `<img src="/foto.jpg">`.
 4. **Alt-Text ist optional (Entscheidung des Betreibers).** Das `alt`-Feld ist
    **kein Pflichtfeld** mehr — weder im CMS noch im Schema. Ist es gefüllt, wird der
@@ -155,10 +168,9 @@ eigenmächtig ersetzen.
    frühere Ausnahme ist aufgehoben. Über einem Foto wächst nur der Cursor-Ball
    um rund 15 % (Abschnitt 4a), das Bild selbst bleibt in jedem Zustand
    unangetastet.
-6. **Der raue Ton kommt aus den Bildern, nicht aus dem Layout.** Die Seite ist
-   weiss, ruhig und diszipliniert. Der einzige gestalterische Bruch ist die
-   Monospace für Beschriftungen (Spezifikation 3.1). Diesen Bruch nicht an weiteren
-   Stellen wiederholen und nicht durch Texturen, Rahmen oder Effekte verstärken.
+6. **Die Seite darf rau sein, die Bilder bleiben unberührt.** Korn, Dunkelheit und
+   Härte gehören in Hintergrund, Schrift und Interaktion (Abschnitt 1a). Über den
+   Bildern liegt nie etwas davon. Das Layout selbst bleibt ruhig und aufgeräumt.
 7. **Keine Werte hardcoden, die in `tokens.css` stehen.** Immer die Custom Property.
 8. **Sentence case in allen Beschriftungen.** Kein Title Case, kein ALL CAPS, kein
    `letter-spacing`-Tuning.
@@ -173,8 +185,7 @@ eigenmächtig ersetzen.
 ## 4a. Invertierter Cursor (bewusste Ausnahme)
 
 Bewusste Entscheidung des Betreibers, die Doktrin aus Regel 2 punktuell zu lockern.
-Der invertierte Cursor ist die **einzige** erlaubte Stelle mit clientseitigem
-JavaScript. Er ist eine Zutat, kein Fundament — alles andere bleibt wie gehabt.
+Der invertierte Cursor ist eine der erlaubten Ausnahmen aus Regel 2. Er ist eine Zutat, kein Fundament — alles andere bleibt wie gehabt.
 
 **Was gebaut wird**
 
@@ -226,7 +237,7 @@ src/
     tokens.css         alle Custom Properties, einzige Quelle für Werte
     global.css         Reset, Basistypografie
 public/
-  admin/               Sveltia CMS
+  admin/               eigenes Werkzeug, Sveltia unter admin/cms/
 docs/
 ```
 

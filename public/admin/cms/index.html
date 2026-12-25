@@ -11,6 +11,12 @@
          @sveltia/cms) wird erst NACH dem Entsperren geladen (data-laden), damit
          hinter dem Tor nichts läuft. Kein echter Schutz — der wirkliche Schutz ist
          der GitHub-Login von Sveltia. Siehe docs/zugang.md. -->
-    <script src="../tor.js" data-laden="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <!-- Feste Version mit Prüfsumme: Der Browser lädt das CMS nur, wenn die Datei
+         unverändert ist. Neue Version: Nummer und Prüfsumme zusammen ändern. -->
+    <script
+      src="../tor.js"
+      data-laden="https://unpkg.com/@sveltia/cms@5.7.5/dist/sveltia-cms.js"
+      data-pruefsumme="sha384-MGjGSamA+FBKp+j3i0THLxrF/yTkpL5pZ7TWAAkrc5wa34K0eVqVM2i+n3YAId6U"
+    ></script>
   </body>
 </html>

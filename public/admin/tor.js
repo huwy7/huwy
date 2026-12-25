@@ -16,11 +16,17 @@
   const eigenes = document.currentScript;
   const ziel = eigenes?.dataset.laden;
   const alsModul = eigenes?.dataset.modul === '1';
+  // Prüfsumme für fremde Skripte (Subresource Integrity), optional.
+  const pruefsumme = eigenes?.dataset.pruefsumme;
 
   const ladeZiel = () => {
     if (!ziel) return;
     const s = document.createElement('script');
     if (alsModul) s.type = 'module';
+    if (pruefsumme) {
+      s.integrity = pruefsumme;
+      s.crossOrigin = 'anonymous';
+    }
     s.src = ziel;
     document.body.appendChild(s);
   };

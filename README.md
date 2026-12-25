@@ -1,18 +1,18 @@
 # Fotografie-Portfolio
 
-Statische, deutschsprachige Portfolio-Seite: eine Person, drei Bildserien. Weisser,
-ruhiger Hintergrund — der raue Ton kommt aus den schwarzweissen, körnigen Bildern,
-nicht aus dem Layout.
+Statische, deutschsprachige Portfolio-Seite unter `hey.hu-wy.ch`. Zwei Fassungen:
+düster (Standard, `/`) und farbig (`/color`). Der aktuelle Stand steht in `CLAUDE.md`
+Abschnitt 0.
 
 ## Stack
 
-- [Astro](https://astro.build) (statisch, kein Client-JS ausser dem Cursor)
+- [Astro](https://astro.build) (statisch, wenig eigenes JavaScript: Cursor, Zugangs-Tor, Galerie)
 - TypeScript `strict`
 - Vanilla CSS mit Custom Properties (`src/styles/tokens.css` ist die einzige
   Wertequelle)
 - Astro Content Collections + `astro:assets`
-- Sveltia CMS unter `/admin` (Komfort, keine Abhängigkeit)
-- Hosting: Cloudflare Pages
+- Bildpflege: eigenes Werkzeug unter `/admin`, Sveltia CMS als Rückfall unter `/admin/cms`
+- Hosting: GitHub Pages über GitHub Actions
 
 ## Entwicklung
 
@@ -34,12 +34,12 @@ src/
   content.config.ts      Schema der Collection (Spezifikation 7)
   assets/serien/<slug>/  Bilder der Serie, von astro:assets verarbeitet
   components/Bild.astro   <picture> mit AVIF/WebP/JPEG
-  layouts/Basis.astro     Header, Fusszeile, Meta, Cursor-Skript
-  pages/                  Startseite, /serien/[slug], über, kontakt, …
+  layouts/Basis.astro     Kopfzeile, Meta, Zugangs-Tor, Cursor-Skript
+  pages/                  Startseite, /serie/[slug], /ueber-mich, /color
   styles/tokens.css       alle Custom Properties
   styles/global.css       Reset, Basistypografie, Bildregeln, Cursor
 public/
-  admin/                 Sveltia CMS
+  admin/                 eigenes Werkzeug, Sveltia unter admin/cms/
   fonts/                 selbst gehostete WOFF2 (OFL 1.1)
 docs/                    Spezifikation, Build-Plan und Befunde
 ```
@@ -51,25 +51,13 @@ docs/                    Spezifikation, Build-Plan und Befunde
 - `docs/02-build-plan.md` — die sieben Bau-Phasen
 - `docs/schrift-lizenzen.md` — Lizenzstand der Schriften
 - `docs/bilder-pipeline.md` — Bildformate, Qualität, Befunde (Monochrom, Korn)
-- `docs/cms.md` — Sveltia CMS und der offene OAuth-Schritt
-- `docs/deployment.md` — Cloudflare Pages, Domain, HTTPS/HSTS, Startcheckliste
-
-## Vor dem Live-Gang
-
-Die Seite ist gebaut, aber mit Platzhaltern. Offen (Details in
-`docs/deployment.md`):
-
-- `TODO_`-Platzhalter ersetzen: `TODO_NAME`, `TODO_MAIL`, `TODO_DOMAIN`,
-  `TODO_INSTAGRAM`, `TODO_SERIEN`.
-- Echte körnige Schwarzweissbilder (Graustufen) einsetzen, Bildqualität
-  kalibrieren, Budget neu messen.
-- Impressum und Datenschutzerklärung mit echten Texten füllen.
-- `site` in `astro.config.mjs` auf die echte Domain setzen.
-- Deployment auf Cloudflare Pages und CMS-OAuth einrichten.
+- `docs/cms.md` — Sveltia CMS und Login-Dienst
+- `docs/deployment.md` — GitHub Pages, Domain, HTTPS, Startcheckliste
+- `docs/feature-checkliste.md` — offene und erledigte Wünsche
+- `docs/zugang.md` — was das Zugangs-Tor schützt und was nicht
 
 ## Der invertierte Cursor
 
-Einzige Stelle mit clientseitigem JavaScript — bewusste Ausnahme, dokumentiert in
-`CLAUDE.md` Abschnitt 4a. Progressive Enhancement: ohne JavaScript funktioniert die
+Bewusste JavaScript-Ausnahme, dokumentiert in `CLAUDE.md` Abschnitt 4a. Progressive Enhancement: ohne JavaScript funktioniert die
 Seite vollständig und unverändert. Nur bei feinem Zeiger, mit `prefers-reduced-motion`-
 und Touch-Fallback.

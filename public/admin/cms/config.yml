@@ -9,6 +9,8 @@ backend:
   branch: main
   # OAuth-Vermittler (Cloudflare-Worker sveltia-cms-auth).
   base_url: https://sveltia-cms-auth.nico-huwy.workers.dev
+  # Nur öffentliche Repos: Das Website-Repo ist öffentlich, private gehen das CMS nichts an.
+  auth_scope: public_repo
 
 # Fallback-Medienordner; die eigentliche Ablage regelt die Collection.
 media_folder: src/assets

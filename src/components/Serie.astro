@@ -400,6 +400,13 @@ const breiten = [640, 960, 1280, 1600, 2000];
     );
   }
 
+  /* Das Jahr in der kleinen Schrift (Space Mono). line-height 1, damit die andere
+     Schrift die Zeile nicht höher macht und der Abstand zum Foto bleibt. */
+  .serie-jahr {
+    font-family: var(--schrift-klein);
+    line-height: 1;
+  }
+
   /* Kein eigener Font-Override für die Farbseite mehr: dort ist --schrift-beschriftung
      global auf die Display-Schrift umgestellt (global.css), der Serientitel zieht
      über die Regel oben automatisch mit. Die düstere Seite bleibt bei Mono. */
@@ -507,6 +514,7 @@ const breiten = [640, 960, 1280, 1600, 2000];
     font-size: var(--groesse-12);
     font-weight: var(--gewicht-400);
     line-height: var(--zeilenhoehe-1-5);
+    word-spacing: var(--daten-wortabstand);
     color: var(--farbe-daten);
   }
 

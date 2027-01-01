@@ -45,11 +45,13 @@
      mitverwandeln — dieselbe Trennung wie bei --farbe-tor-feld. Zusätzlich hängt
      die Feldbreite (14ch) an der Zeichenbreite einer Monospace. */
   --schrift-tor: "Commit Mono", ui-monospace, "SF Mono", Menlo, monospace;
-  /* Aufnahmedaten im Polaroid-Fuss: bewusst eine schlichte Grotesk statt der
-     Display-Schrift des Modus — die Zahlen sollen technisch und leise wirken und
-     dem Foto nicht die Schau stehlen. Instrument Sans liegt ohnehin im Repo
-     (früher Fliesstext) und braucht keinen zusätzlichen Download. */
-  --schrift-daten: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  /* Das Kleine der düsteren Seite: Jahr, Aufnahmedaten, Fliesstext (Versuch auf
+     feature). Der Farbmodus stellt den Token auf seine Display-Schrift zurück. */
+  --schrift-klein: "Space Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  /* Aufnahmedaten im Polaroid-Fuss: nie die Display-Schrift des Modus — die Zahlen
+     sollen technisch und leise wirken und dem Foto nicht die Schau stehlen. Auf der
+     Farbseite steht hier Instrument Sans (global.css). */
+  --schrift-daten: var(--schrift-klein);
   /* Display-Schrift der Seite. JEDER Modus hat eine eigene: hier steht die der
      düsteren Seite, der Farbmodus überschreibt den Wert mit Caprasimo
      (global.css). Beide sind Entscheidungen des Betreibers und lösen die frühere
@@ -57,14 +59,15 @@
      (CLAUDE.md Regel 6). Der Kontrast zwischen der rauen, plakatartigen düsteren
      Seite und der fetten Retro-Farbseite ist die Idee. */
   --schrift-display: "Anton", "Arial Black", Impact, sans-serif;
-  /* Die Display-Schrift trägt die GESAMTE Beschriftung — Kopfzeile, Serientitel,
-     Seitentitel, Fliesstext. Statt jede Regel einzeln umzubiegen, zeigen die
+  /* Die Display-Schrift trägt die Beschriftung — Kopfzeile, Serientitel,
+     Seitentitel. Den Fliesstext trägt --schrift-klein (auf der Farbseite ist das
+     wieder die Display-Schrift). Statt jede Regel einzeln umzubiegen, zeigen die
      beiden Familien-Token hierher; alles zieht damit automatisch mit, auch
      künftige Regeln. Wird --schrift-display pro Modus überschrieben, folgen sie.
      (Der Token hiess früher --schrift-mono; umbenannt, weil er seit dem Wechsel
      auf Display-Schriften keine Monospace mehr hält.) */
   --schrift-beschriftung: var(--schrift-display);
-  --schrift-text: var(--schrift-display);
+  --schrift-text: var(--schrift-klein);
   /* Grösse der Kopfzeilen-Beschriftungen. Mobil eine Stufe kleiner (global.css,
      am 768px-Breakpoint) — dort muss die Zeile einzeilig bleiben. */
   --nav-groesse: var(--groesse-19);
@@ -227,8 +230,14 @@
      dieselbe Art Token wie --header-hoehe oder --zaehler-breite.
      Die Zeile stand vorher auf `space-between` und verteilte sich über die halbe
      Rahmenbreite, was rund 85px Lücke ergab. Rechtsbündig mit fester Lücke ist
-     dieser Wert rund 30 % enger — genau darum ging es. */
-  --daten-abstand: 56px;
+     dieser Wert rund 30 % enger — genau darum ging es.
+     Mit Space Mono (breiter als Instrument Sans) sind es auf der düsteren Seite
+     höchstens 24px und bei schmalen Hochformaten weniger (5 % der Rahmenbreite),
+     sonst bricht die Zeile um. Die Farbseite behält 56px (global.css). */
+  --daten-abstand: min(5%, 24px);
+  /* Festbreiten-Schriften setzen ein sehr breites Leerzeichen. Enger gestellt, damit
+     „1/180 s" als eine Angabe liest und nicht wie zwei. Nur düster. */
+  --daten-wortabstand: -0.3em;
   --bild-max-hoehe: 78vh; /* 5.1 Höhennormierung der Serienbilder */
   --vorschau-max-hoehe: 72vh; /* Deckel für Titelbilder der Startseite (Hochformat) */
   --rhythmus-serie: 15vh; /* 6.1 Abstand zwischen Serien auf der Startseite */

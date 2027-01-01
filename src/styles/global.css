@@ -270,6 +270,12 @@ body::after {
      steht in tokens.css. Einzige Ausnahme bleibt das Eingabefeld am Zugangs-Tor:
      es hängt an --schrift-tor und ist in beiden Modi Mono. */
   --schrift-display: "Caprasimo", Georgia, serif;
+  /* Kein Space Mono auf der Farbseite: Jahr und Fliesstext in Caprasimo, die
+     Aufnahmedaten in Instrument Sans mit dem weiten Abstand. */
+  --schrift-klein: var(--schrift-display);
+  --schrift-daten: "Instrument Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --daten-abstand: 56px;
+  --daten-wortabstand: normal;
   /* Menüfläche im rechten Viertel (Galerie.astro). Die düstere Seite stellt dort
      Schwarz gegen Weiss; die Farbseite macht dasselbe mit IHREN Farben, nicht mit
      Schwarz — die Fläche trägt das Rotbraun der Schrift, die Schrift den warmen
@@ -343,7 +349,10 @@ picture > source {
     --nav-groesse: var(--groesse-15);
     /* Die Aufnahmedaten rücken mobil wieder zusammen. Der Rahmen ist dort nur
        rund 327px breit (gemessen); mit den 56px vom Desktop brach die Zeile um
-       und lief aus dem Polaroid-Fuss, dessen Höhe fest ist. */
+       und lief aus dem Polaroid-Fuss, dessen Höhe fest ist. Die düstere Seite
+       rechnet ihren Abstand selbst (tokens.css). */
+  }
+  :root[data-modus='farbe'] {
     --daten-abstand: var(--abstand-24);
   }
 }

@@ -1,7 +1,7 @@
 # Schrift-Lizenzen
 
 Befund der Lizenzprüfung aus Build-Plan Phase 0, später um die beiden
-Display-Schriften ergänzt. Alle vier Schriften sind frei nutzbar, selbst hostbar
+Display-Schriften und Space Mono ergänzt. Alle fünf Schriften sind frei nutzbar, selbst hostbar
 und kommerziell einsetzbar. **Kein Blocker.**
 
 ## Commit Mono — Beschriftungen (Spezifikation 3.1)
@@ -67,6 +67,19 @@ und kommerziell einsetzbar. **Kein Blocker.**
   Gemeinen kennt und alles als Versalien zeichnete. Beschriftungen stehen im
   Markup weiterhin in Sentence case (Regel 8) und erscheinen seit dem Wechsel
   auch so: „Portfolio" statt „PORTFOLIO". Es gibt weiterhin kein `text-transform`.
+
+## Space Mono — das Kleine auf der düsteren Seite (Versuch auf feature)
+
+- **Lizenz:** SIL Open Font License, Version 1.1 (OFL-1.1)
+- **Urheber:** The Space Mono Project Authors, 2016 (Colophon Foundry)
+- **Verifiziert an:** der `LICENSE` des Fontsource-Pakets `@fontsource/space-mono`
+  (v6.0.2) mit dem vollständigen OFL-1.1-Text samt Copyright-Zeile.
+- **Lizenztext im Repo:** `public/fonts/space-mono-OFL.txt`
+- **Subsets:** `latin` und `latin-ext`.
+- **Schnitte:** nur 400.
+- **Einsatz:** Jahr neben dem Serientitel, Aufnahmedaten im Bildrahmen, Fliesstext
+  (`--schrift-klein`). Alles Grosse bleibt Anton. Auf der Farbseite und am Tor kommt
+  sie nicht vor.
 
 ## Commit Mono — heute nur noch das Zugangs-Tor
 

@@ -618,12 +618,6 @@ const breiten = [640, 960, 1280, 1600, 2000];
     background-color: var(--farbe-text);
   }
 
-  /* Beton: die Striche sind volle Tinte. Invertiert würde auch das Korn darunter
-     umgekehrt, und die dünnen Linien zerfielen in Punkte. */
-  :root[data-grund='beton'] .zaehler-linie {
-    background-color: var(--farbe-text);
-  }
-
   /* Ohne backdrop-filter (alte Browser) bleibt der Strich sichtbar: dann als
      einfache Fläche in der Textfarbe. */
   @supports not (backdrop-filter: invert(1)) {

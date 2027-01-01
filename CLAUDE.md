@@ -268,3 +268,48 @@ Eine Aufgabe gilt erst als erledigt, wenn **alle** Punkte erfüllt sind:
 - Bei Widerspruch zwischen dieser Datei und der Spezifikation: **diese Datei gewinnt**,
   und den Widerspruch melden.
 - Bei Unklarheit: fragen. Keine Annahme treffen und weiterbauen.
+
+---
+
+## 8. Sicherheit (gilt immer, vor jedem Veröffentlichen)
+
+### Die drei Pflichtpunkte
+
+1. **Anfragen begrenzen**, vor allem bei der Anmeldung und allem, was Geld kostet (KI,
+   Mail, SMS). Bei Kosten zusätzlich eine feste Obergrenze beim Anbieter.
+   Heute: Der Login-Dienst lässt 20 Anfragen pro Minute und Besucher zu. Nichts hier
+   kostet pro Anfrage Geld.
+2. **Jede Eingabe auf dem Server prüfen**, nicht nur im Browser. Heute gibt es nur einen
+   Server, den Login-Dienst. Beim Speichern von Bildern prüft GitHub den Schlüssel.
+3. **Schlüssel nie in den Browser-Code oder ins Repo**, nur auf den Server oder in
+   GitHub Secrets.
+
+### Dauerhafte Regeln
+
+- **Das Repo ist öffentlich, mitsamt Verlauf.** Was einmal hochgeladen wurde, gilt als
+  veröffentlicht. War ein Schlüssel je drin: ersetzen, löschen allein reicht nicht.
+- **Fotos ohne Standort.** `public/admin/metadaten.js` entfernt beim Hochladen über
+  `/admin` Aufnahmeort und Seriennummern, die Bildpunkte bleiben gleich. Kommen Fotos
+  auf anderem Weg ins Repo (CMS unter `/admin/cms`, direkt auf GitHub, durch Claude),
+  vorher durch `ohneStandort` laufen lassen.
+- **Das Passwort-Tor ist kein Schutz.** Die Dateien bleiben abrufbar. Keine privaten
+  Fotos oder Daten hochladen.
+- **Content-Security-Policy** steht in `astro.config.mjs`, `public/admin/index.html` und
+  `public/admin/cms/index.html`. Eine neue fremde Adresse nur nach Rückfrage eintragen.
+- **Fremde Skripte** nur in fester Version mit Prüfsumme.
+- **GitHub-Schlüssel für `/admin`:** nur `huwy7/huwy`, nur «Contents», mit Ablaufdatum,
+  pro Gerät ein eigener. «Abmelden» muss alle gespeicherten Daten löschen.
+- **Schlüssel nie in der Adresse** nach dem «?».
+- **Login-Dienst** (`huwy7/sveltia-cms-auth`): Token nur an die feste Liste
+  `allowedOrigins`. `keep_vars = true` bleibt. Ein Push auf **jeden** Zweig kann
+  live ausrollen (so geschehen am 1.1.2027): vorher klären, was mit den Einstellungen passiert, danach den Login live testen.
+- **GitHub Actions** auf feste Commits setzen, nur nötige Rechte, `npm ci
+  --ignore-scripts`. Befehle mit Doppelpunkt und Leerzeichen mehrzeilig (`run: |`).
+  Nach jeder Änderung prüfen, ob der Ablauf wirklich läuft.
+- **`feature` liegt unter derselben Adresse** und teilt sich den Browser-Speicher mit
+  der Live-Seite. Für beide gelten dieselben Regeln.
+- **Vor dem Veröffentlichen** `npm audit` laufen lassen.
+- **Vorher fragen**, wenn ein Schlüssel ersetzt, der Verlauf umgeschrieben, etwas
+  gelöscht, etwas Kostenpflichtiges eingeschaltet wird oder ein Dienst ausfallen könnte.
+- **Gefundene Schlüssel nie zeigen**, nur den Fundort. Nie im Chat nach Schlüsseln,
+  Codes oder Passwörtern fragen.

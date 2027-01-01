@@ -14,7 +14,8 @@ funktioniert unverändert, wenn `/admin` gelöscht wird.
 
 - `public/admin/cms/index.html` — lädt Sveltia CMS (`@sveltia/cms`) vom CDN, in
   fester Version mit Prüfsumme. Nur im `/admin`, nicht auf der öffentlichen Seite.
-  Neue Version: `data-laden` und `data-pruefsumme` zusammen ändern, sonst lädt das
+  Neue Version: `data-laden`, `data-pruefsumme` und die Adresse in der
+  Content-Security-Policy zusammen ändern, sonst lädt das
   CMS nicht. Prüfsumme: `openssl dgst -sha384 -binary DATEI | openssl base64 -A`.
 - `public/admin/cms/config.yml` — Backend, Medienordner und die Felder der Collection.
 
@@ -28,7 +29,7 @@ Markdown-Datei), passend zu `astro:assets`.
 ## Login-Dienst
 
 Repo `huwy7/sveltia-cms-auth`, läuft als Cloudflare-Worker. Jeder Push dort rollt
-automatisch aus. Er gibt den GitHub-Token nur an `https://hey.hu-wy.ch` weiter und
+automatisch aus, auch von anderen Zweigen als `main`. Er gibt den GitHub-Token nur an `https://hey.hu-wy.ch` weiter und
 verlangt nur Zugriff auf öffentliche Repos. Bei Cloudflare müssen `GITHUB_CLIENT_ID`
 und `GITHUB_CLIENT_SECRET` hinterlegt sein.
 

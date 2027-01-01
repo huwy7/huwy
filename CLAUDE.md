@@ -301,8 +301,8 @@ Eine Aufgabe gilt erst als erledigt, wenn **alle** Punkte erfüllt sind:
   pro Gerät ein eigener. «Abmelden» muss alle gespeicherten Daten löschen.
 - **Schlüssel nie in der Adresse** nach dem «?».
 - **Login-Dienst** (`huwy7/sveltia-cms-auth`): Token nur an die feste Liste
-  `allowedOrigins`. `keep_vars = true` bleibt. Jeder Push auf `main` rollt sofort aus:
-  vorher klären, was mit den Einstellungen passiert, danach den Login live testen.
+  `allowedOrigins`. `keep_vars = true` bleibt. Ein Push auf **jeden** Zweig kann
+  live ausrollen (so geschehen am 1.1.2027): vorher klären, was mit den Einstellungen passiert, danach den Login live testen.
 - **GitHub Actions** auf feste Commits setzen, nur nötige Rechte, `npm ci
   --ignore-scripts`. Befehle mit Doppelpunkt und Leerzeichen mehrzeilig (`run: |`).
   Nach jeder Änderung prüfen, ob der Ablauf wirklich läuft.

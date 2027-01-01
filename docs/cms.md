@@ -29,7 +29,7 @@ Markdown-Datei), passend zu `astro:assets`.
 ## Login-Dienst
 
 Repo `huwy7/sveltia-cms-auth`, läuft als Cloudflare-Worker. Jeder Push dort rollt
-automatisch aus. Er gibt den GitHub-Token nur an `https://hey.hu-wy.ch` weiter und
+automatisch aus, auch von anderen Zweigen als `main`. Er gibt den GitHub-Token nur an `https://hey.hu-wy.ch` weiter und
 verlangt nur Zugriff auf öffentliche Repos. Bei Cloudflare müssen `GITHUB_CLIENT_ID`
 und `GITHUB_CLIENT_SECRET` hinterlegt sein.
 

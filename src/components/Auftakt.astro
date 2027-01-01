@@ -1,0 +1,91 @@
+---
+// Auftakt nach dem Tor (Versuch auf feature): der Name riesig, Tinte läuft durch, dann die
+// Fotos. Eingesetzt in Basis.astro, nur Startseite und Serien der düsteren Seite.
+//
+// Läuft genau dann, wenn jemand das Tor gerade aufschliesst, also einmal pro Besuch. Wer
+// schon freigeschaltet ist, sieht ihn nicht. Tippen, Klicken, Scrollen oder eine Taste
+// beendet ihn sofort. Ohne JavaScript und bei reduzierter Bewegung gibt es ihn nicht.
+// Zeiten und Menge der Tinte: src/lib/auftakt.ts.
+interface Props {
+  /** Was gross steht, eine Angabe je Zeile. */
+  zeilen: string[];
+}
+const { zeilen } = Astro.props;
+---
+
+<div class="auftakt" aria-hidden="true" data-zeilen={JSON.stringify(zeilen)}>
+  <canvas></canvas>
+</div>
+
+<script>
+  import { spieleAuftakt } from '../lib/auftakt';
+
+  const buehne = document.querySelector<HTMLElement>('.auftakt');
+  const flaeche = buehne?.querySelector('canvas');
+  const tor = document.getElementById('tor');
+
+  if (
+    buehne && flaeche && tor &&
+    document.documentElement.dataset.tor !== 'auf' &&
+    !matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    // Die Schrift schon am Tor holen, damit sie beim Aufschliessen da ist.
+    void document.fonts.load(`100px ${getComputedStyle(flaeche).fontFamily}`);
+
+    const waechter = new MutationObserver(() => {
+      if (!tor.classList.contains('tor--zu')) return;
+      waechter.disconnect();
+      buehne.classList.add('auftakt--an');
+      const zeilen: string[] = JSON.parse(buehne.dataset.zeilen ?? '[]');
+      const aus = new AbortController();
+      const { signal } = aus;
+      const beenden = spieleAuftakt(buehne, flaeche, zeilen, () => {
+        aus.abort();
+        buehne.remove();
+      });
+      buehne.addEventListener('click', beenden, { signal });
+      addEventListener('wheel', beenden, { signal, passive: true });
+      addEventListener('touchmove', beenden, { signal, passive: true });
+      // Die noch gehaltene Enter-Taste vom Tor zählt nicht.
+      addEventListener('keydown', (e) => { if (!e.repeat) beenden(); }, { signal });
+    });
+    waechter.observe(tor, { attributes: true, attributeFilter: ['class'] });
+  } else {
+    buehne?.remove();
+  }
+</script>
+
+<style>
+  /* Unter dem Tor (das darüber wegblendet), über allem anderen. */
+  .auftakt {
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-auftakt);
+    display: none;
+    background-color: var(--farbe-hintergrund);
+    font-family: var(--schrift-display);
+  }
+  .auftakt--an {
+    display: block;
+  }
+  /* Dasselbe Korn wie auf der Seite. */
+  .auftakt::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('/korn-hart.png');
+    opacity: var(--korn-staerke);
+  }
+  .auftakt--frei {
+    background: none;
+  }
+  .auftakt--frei::before {
+    display: none;
+  }
+  .auftakt canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+</style>

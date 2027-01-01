@@ -1,7 +1,7 @@
 // Metaball-Icons: jede Form besteht aus Tropfen, die ineinanderfliessen.
 // Läuft beim Bauen (fertiger SVG-Pfad im HTML) UND im Browser (Morph).
 // Ein Tropfen: [x1, y1, x2, y2, Dicke] in einem Feld von 100 x 100.
-type Tropfen = [number, number, number, number, number];
+export type Tropfen = [number, number, number, number, number];
 
 /** «Flüssig». Bewusst fest: 1.3 war zu straff, 4.6 zu viel. */
 export const FLUESSIG = 2.6;
@@ -51,13 +51,15 @@ function zuordnen(jetzt: Tropfen[], form: Form): Tropfen[] {
 // Kanten einer Zelle: 0 oben, 1 rechts, 2 unten, 3 links (Marching Squares).
 const FAELLE = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2], [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], []];
 
-function umriss(tropfen: Tropfen[], k: number, schritt: number): string {
-  const n = Math.round(100 / schritt) + 1;
-  const feld = new Float32Array(n * n);
+/** Umriss als SVG-Pfad. Das Feld ist 100 x 100, der Auftakt (auftakt.ts) gibt ein eigenes vor. */
+export function umriss(tropfen: Tropfen[], k: number, schritt: number, breite = 100, hoehe = 100): string {
+  const n = Math.round(breite / schritt) + 1;
+  const zeilen = Math.round(hoehe / schritt) + 1;
+  const feld = new Float32Array(n * zeilen);
   const sichtbar = tropfen.filter((t) => t[4] > UNSICHTBAR + 1);
-  for (let j = 0; j < n; j++)
+  for (let j = 0; j < zeilen; j++)
     for (let i = 0; i < n; i++) {
-      if (!i || !j || i === n - 1 || j === n - 1) { feld[j * n + i] = 5; continue; }
+      if (!i || !j || i === n - 1 || j === zeilen - 1) { feld[j * n + i] = 5; continue; }
       let summe = 0;
       for (const [x1, y1, x2, y2, r] of sichtbar) {
         const dx = x2 - x1, dy = y2 - y1, q = dx * dx + dy * dy;
@@ -79,7 +81,7 @@ function umriss(tropfen: Tropfen[], k: number, schritt: number): string {
     }
     return id;
   };
-  for (let j = 0; j < n - 1; j++)
+  for (let j = 0; j < zeilen - 1; j++)
     for (let i = 0; i < n - 1; i++) {
       const o = j * n + i;
       const fall = FAELLE[(feld[o]! < 0 ? 1 : 0) + (feld[o + 1]! < 0 ? 2 : 0) + (feld[o + n + 1]! < 0 ? 4 : 0) + (feld[o + n]! < 0 ? 8 : 0)]!;

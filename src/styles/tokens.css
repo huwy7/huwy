@@ -10,6 +10,9 @@
   --farbe-hintergrund: #0d0d0d; /* near-black, dazu Korn (global.css body::before) */
   --farbe-text: #ececec; /* hell, nicht rein weiss */
   --farbe-text-leise: #8a8a8a; /* AA-tauglich auf Dunkel */
+  /* Auftakt nach dem Tor (Versuch auf feature, Auftakt.astro). */
+  --tinte: #cbc9c3;
+  --tinte-gegen: #0b0a0a; /* Schrift in der Tinte */
   --farbe-linie: #2a2a2a;
   --farbe-platzhalter: #8f8f8f; /* neutrales Grau für Platzhalterflächen — auf
      dunklem wie hellem Grund sichtbar (Bild-Platzhalter, About-Seiten) */
@@ -254,6 +257,7 @@
     rgba(13, 13, 13, 0) 100%
   );
   --z-cursor: 9999;
+  --z-auftakt: 890; /* Auftakt, direkt unter dem Tor */
   --z-tor: 900; /* Zugangs-Tor, unter dem Cursor */
   --z-lightbox: 950; /* Vollbild-Ansicht der Serienbilder, über dem Tor, unter dem Cursor */
 }

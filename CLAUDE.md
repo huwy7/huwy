@@ -15,11 +15,13 @@ Geprüft am Code, 25.12.2026. Ältere Abschnitte in `docs/01-spezifikation.md` u
   `main` ist live, `feature` ist die Vorschau unter `/feature`.
 - **Pflege der Bilder:** eigenes Werkzeug unter `/admin`. Sveltia ist nur Rückfall
   unter `/admin/cms`, der Login-Dienst dazu liegt in `huwy7/sveltia-cms-auth`.
-- **JavaScript gibt es an vier Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild und
-  das Metaball-Kreuz im Vollbild (Versuch auf feature).
+- **JavaScript gibt es an fünf Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild,
+  das Metaball-Kreuz im Vollbild und der Auftakt (beide Versuch auf feature).
 - **Versuch auf feature:** Space Mono trägt auf der düsteren Seite das Kleine, das ✕ im
   Vollbild ist ein Metaball-Kreuz. Ein Beton-Grund sowie Mond und Sonne am Umschalter
-  wurden ausprobiert und verworfen, nicht wieder vorschlagen.
+  wurden ausprobiert und verworfen, nicht wieder vorschlagen. Ein dauernder Tintenregen
+  neben den Fotos ist durch den Auftakt ersetzt: nach dem Tor läuft einmal Tinte durch den
+  Namen, danach bewegt sich auf der Seite nichts.
 - **Schriften:** Anton und Space Mono (düster), Caprasimo (farbig), Commit Mono nur am Tor.
 - **Offene Wünsche:** `docs/feature-checkliste.md`.
 
@@ -155,7 +157,9 @@ eigenmächtig ersetzen.
    als eigenes Vanilla-Skript ohne Framework: Cursor (Abschnitt 4a), Zugangs-Tor und
    Galerie/Vollbild, dazu das **Metaball-Kreuz** (Versuch auf feature, vom Betreiber
    erlaubt): nur das ✕ im Vollbild, nur düster, Bewegung nur beim Öffnen und
-   Schliessen (`src/lib/metaball.ts`). Weitere nur nach Rückfrage.
+   Schliessen (`src/lib/metaball.ts`). Ebenfalls erlaubt: der **Auftakt** (Versuch auf
+   feature), einmal pro Besuch nach dem Tor, jederzeit wegzutippen, nicht bei
+   reduzierter Bewegung (`src/lib/auftakt.ts`). Weitere nur nach Rückfrage.
 3. **Jedes Bild läuft über `astro:assets`.** Nie ein rohes `<img src="/foto.jpg">`.
 4. **Alt-Text ist optional (Entscheidung des Betreibers).** Das `alt`-Feld ist
    **kein Pflichtfeld** mehr — weder im CMS noch im Schema. Ist es gefüllt, wird der

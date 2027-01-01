@@ -32,7 +32,7 @@ const { zeilen } = Astro.props;
     const pruefen = starteHonig(
       flaeche,
       JSON.parse(einstieg.dataset.zeilen ?? '[]'),
-      () => !ruhig.matches,
+      einstieg.querySelector('a'),
       () =>
         imBild && !document.hidden && !ruhig.matches && !location.hash.startsWith('#lb-') &&
         (wurzel.dataset.tor === 'auf' || !!tor?.classList.contains('tor--zu')),
@@ -59,7 +59,6 @@ const { zeilen } = Astro.props;
     height: 100vh;
     height: 100svh;
     overflow: hidden;
-    isolation: isolate;
   }
   .einstieg-flaeche {
     position: absolute;
@@ -68,7 +67,8 @@ const { zeilen } = Astro.props;
     height: 100%;
     font-family: var(--schrift-display);
   }
-  /* Kehrt sich um, wenn Tinte dahinter durchläuft. */
+  /* Durchsichtig, weil honig.ts den Text auf die Fläche zeichnet: so kehrt er sich in der
+     Tinte um, ohne eine Mischung, die der Browser bei jedem Bild neu rechnen müsste. */
   .einstieg-weiter {
     position: absolute;
     inset-block-end: var(--abstand-32);
@@ -76,9 +76,8 @@ const { zeilen } = Astro.props;
     font-family: var(--schrift-klein);
     font-size: var(--nav-groesse);
     line-height: var(--zeilenhoehe-1-4);
-    color: var(--tinte);
+    color: transparent;
     text-decoration: none;
-    mix-blend-mode: difference;
   }
   /* Hinter dem geschlossenen Tor unsichtbar wie der übrige Inhalt (Basis.astro), er steht
      aber schon da, sobald das Tor wegblendet. */

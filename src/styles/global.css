@@ -157,6 +157,12 @@ body::after {
   opacity: var(--korn-staerke);
 }
 
+/* Dieselbe Textur im Auftakt (Auftakt.astro). Hier und nicht dort, weil Astro den Pfad
+   in Komponenten mit BASE_PATH doppelt auflöst und beim Build warnt. */
+.auftakt::before {
+  background-image: url('/korn-hart.png');
+}
+
 /* --- Farbmodus (Platzhalter) ---
    Vorerst nur strukturell: leicht warmer, dunkler Grund ohne den Hund-Blur. Der
    finale warme/sonnige, verwaschene Look (eigenes Bild + Palette) kommt später —

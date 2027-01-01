@@ -68,12 +68,11 @@ const { zeilen } = Astro.props;
   .auftakt--an {
     display: block;
   }
-  /* Dasselbe Korn wie auf der Seite. */
+  /* Dasselbe Korn wie auf der Seite. Die Textur selbst steht in global.css. */
   .auftakt::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: url('/korn-hart.png');
     opacity: var(--korn-staerke);
   }
   .auftakt--frei {

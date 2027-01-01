@@ -4,6 +4,11 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
+    <!-- Neue CMS-Version: Die Nummer steht auch hier in script-src. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self' https://unpkg.com/@sveltia/cms@5.7.5/; style-src 'self' 'unsafe-inline' https://unpkg.com; img-src 'self' blob: data: https://raw.githubusercontent.com https://avatars.githubusercontent.com https://unpkg.com; font-src 'self' data: https://cdn.jsdelivr.net/fontsource/; connect-src 'self' blob: data: https://api.github.com https://raw.githubusercontent.com https://unpkg.com https://www.githubstatus.com; media-src blob:; frame-src blob:; worker-src 'self' blob:; manifest-src 'self' blob: data:; base-uri 'none'; form-action 'none'"
+    />
     <title>Inhalte verwalten</title>
   </head>
   <body>

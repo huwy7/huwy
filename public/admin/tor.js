@@ -12,6 +12,12 @@
 // Das eigentliche Admin-Skript wird erst NACH dem Entsperren geladen (data-laden),
 // damit hinter dem Tor nichts läuft und nichts nachlädt.
 (() => {
+  // Nie in einer fremden Seite eingebettet laufen (Schutz vor untergeschobenen Klicks).
+  if (window.top !== window.self) {
+    document.documentElement.textContent = '';
+    return;
+  }
+
   const TOR_HASH = 'db6b24692506611e2549894ab528b028af27e114f74fabf2fcb2b0e740fe5a04';
   const eigenes = document.currentScript;
   const ziel = eigenes?.dataset.laden;

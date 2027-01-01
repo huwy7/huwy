@@ -219,6 +219,11 @@ Zeit schneller/sicherer werden. Kurz halten, konkret, mit dem *Warum*.
     Kontrast drückt es vollständig auf Schwarz (gemessen: Rauheit 9,97 → 1,8).
   - Die Kachel hat **kein Alpha** (Modus `L`): bei Deckkraft 1.0 verdeckt sie den
     Hund komplett. Darum bleibt `--korn-staerke` bei 0.6.
+- **Beton-Korn (Versuch auf feature): gleiche Regel, andere Datei.** Dichte und
+  Sprühnebel stecken in `scripts/korn-beton.mjs`, nicht im CSS. Zahl dort ändern,
+  `node scripts/korn-beton.mjs` ausführen, die neuen PNG committen. Startwert 7 %.
+  Der Zähler unter dem Foto ist auf Beton volle Tinte statt invertiert: das Korn
+  darunter wurde sonst mit umgekehrt und die Striche zerfielen in Punkte.
 - **Das Zugangs-Tor bleibt vom Hintergrund-Look ausgenommen.** Es nutzt dieselbe
   Bilddatei, ist aber selbst bearbeitet und trägt Korn und Kontrast schon im Bild
   (Entscheidung des Betreibers). Bei Änderungen am Grund immer per Screenshot-

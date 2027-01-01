@@ -6,6 +6,7 @@ import { getImage } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
 import Menuband from '../components/Menuband.astro';
 import { FRUEH } from '../lib/frueh.js';
+import { GRUND } from '../lib/grund';
 import torBild from '../assets/tor.jpeg';
 
 interface Props {
@@ -71,7 +72,7 @@ const name = 'nicolas huwyler - portfolio';
 ---
 
 <!doctype html>
-<html lang="de" data-modus={modus}>
+<html lang="de" data-modus={modus} data-grund={farbe ? undefined : GRUND}>
   <head>
     <meta charset="utf-8" />
     <meta

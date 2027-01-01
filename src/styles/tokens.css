@@ -8,6 +8,15 @@
 :root {
   /* --- 2. Farbe (dunkle, körnige Richtung — CLAUDE.md 1a) --- */
   --farbe-hintergrund: #0d0d0d; /* near-black, dazu Korn (global.css body::before) */
+  /* Grund HINTER dem Inhalt. Eigener Token, weil --farbe-hintergrund auch am
+     Zugangs-Tor, beim ✕ im Vollbild und bei den Aufnahmedaten als dunkle
+     Gegenfarbe dient: wer den Seitengrund umfärbt, ändert NUR diesen Wert. */
+  --farbe-grund: var(--farbe-hintergrund);
+  /* Versuch auf feature: die zwei Töne des Xerox-Looks. Welche Variante gilt,
+     steht in src/lib/grund.ts, die Zuordnung in global.css (data-grund). */
+  --beton: #cbc9c3;
+  --tinte: #0b0a0a;
+  --tinte-leise: #4a4845; /* leiser Text auf Beton, 5,5:1 */
   --farbe-text: #ececec; /* hell, nicht rein weiss */
   --farbe-text-leise: #8a8a8a; /* AA-tauglich auf Dunkel */
   --farbe-linie: #2a2a2a;
@@ -183,6 +192,13 @@
      Die Kachel ist deckend: höhere Werte verdecken den verwischten Hund darunter,
      niedrigere schwächen das Korn. 0.6 ist der Wert, bei dem beides zu sehen ist. */
   --korn-staerke: 0.6;
+  /* Nur Beton: Breite, die der Sprühnebel oben rechts dem Menüband lässt. Ab dem
+     Breakpoint --menu-breite (global.css), darunter gibt es kein Band. */
+  --sprueh-rechts: 0px;
+  /* Auf dem Handy rückt der Nebel um dieses Mass aus dem Bild: die dichteste Stelle
+     läge sonst unter dem Text. Ab dem Breakpoint 0 (global.css). */
+  --sprueh-versatz: 160px;
+  --sprueh-groesse: 640px; /* Kantenlänge von korn-sprueh.png, 1 Punkt = 1px */
   --fokus-breite: 2px; /* 9 Fokusring */
   --fokus-offset: 3px; /* 9 Fokusring */
   /* Druck-Rückmeldung auf Touch: derselbe abgerundete, invertierende Kasten, den

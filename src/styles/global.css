@@ -64,7 +64,7 @@ body {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  background-color: var(--farbe-hintergrund);
+  background-color: var(--farbe-grund);
   color: var(--farbe-text);
   font-family: var(--schrift-text);
   font-size: var(--groesse-16);
@@ -155,6 +155,78 @@ body::after {
     url('/korn-hart.png');
   background-repeat: no-repeat, repeat;
   opacity: var(--korn-staerke);
+}
+
+/* --- Grund der düsteren Seite: 'beton' oder 'nacht' (Versuch auf feature) ---
+   Umgestellt wird an EINER Stelle: src/lib/grund.ts. Das Attribut data-grund steht
+   nur auf der düsteren Seite, die Farbseite ist nicht betroffen.
+   'nacht' ist der bisherige Grund, nur die Schrift wird Beton. */
+:root[data-grund='nacht'] {
+  --farbe-text: var(--beton);
+}
+
+/* 'beton': kopierter Flyer an der Wand. Schwarze Schrift, harte schwarze Punkte.
+   Tor, Passepartout, Vollbild und Aufnahmedaten hängen an anderen Token und
+   bleiben, wie sie sind. */
+:root[data-grund='beton'] {
+  --farbe-grund: var(--beton);
+  --farbe-text: var(--tinte);
+  --farbe-text-leise: var(--tinte-leise);
+  --korn-staerke: 1;
+  --kopf-schleier: linear-gradient(
+    to bottom,
+    rgba(203, 201, 195, 0.94) 0%,
+    rgba(203, 201, 195, 0.8) 55%,
+    rgba(203, 201, 195, 0) 100%
+  );
+}
+/* Das Menüband bleibt schwarz mit heller Schrift. Fokusring und Link-Hover rechnen
+   mit --farbe-text und --farbe-grund und wären dort sonst schwarz auf schwarz. */
+:root[data-grund='beton'] .menuband {
+  --farbe-text: var(--menu-text);
+  --farbe-grund: var(--menu-grund);
+}
+/* Kein verwischter Hund, keine Vignette. Beide Ebenen tragen nur Korn: ::after die
+   Kachel und den Sprühnebel unten links, ::before denselben Nebel, gedreht, oben
+   rechts (neben dem Menüband). Die Dichte steckt in den Dateien, erzeugt mit
+   scripts/korn-beton.mjs. `pixelated` hält die Punkte auf scharfen Displays hart. */
+:root[data-grund='beton'] body::before,
+:root[data-grund='beton'] body::after {
+  image-rendering: pixelated;
+}
+:root[data-grund='beton'] body::after {
+  background-image: url('/korn-sprueh.png'), url('/korn-beton.png');
+  background-position:
+    left calc(-1 * var(--sprueh-versatz)) bottom calc(-1 * var(--sprueh-versatz)),
+    left top;
+  background-repeat: no-repeat, repeat;
+}
+:root[data-grund='beton'] body::before {
+  inset: 0 var(--sprueh-rechts) auto auto;
+  width: calc(var(--sprueh-groesse) - var(--sprueh-versatz));
+  max-width: 100%;
+  height: calc(var(--sprueh-groesse) - var(--sprueh-versatz));
+  transform: rotate(180deg);
+  background-image: url('/korn-sprueh.png');
+  background-position: left calc(-1 * var(--sprueh-versatz)) bottom
+    calc(-1 * var(--sprueh-versatz));
+  background-size: auto;
+  filter: none;
+}
+@media (min-width: 768px) {
+  :root[data-grund='beton'] {
+    --sprueh-rechts: var(--menu-breite);
+    --sprueh-versatz: 0px;
+  }
+}
+/* Kleine Schrift direkt auf dem Korn: ein schmaler Hof im Grundton hält die Punkte
+   von den Buchstaben fern. Die Schrift selbst bleibt hart. */
+:root[data-grund='beton'] :is(.fliesstext, .seiten-titel, .spotify-label) {
+  text-shadow:
+    0 0 2px var(--farbe-grund),
+    0 0 3px var(--farbe-grund),
+    0 0 4px var(--farbe-grund),
+    0 0 5px var(--farbe-grund);
 }
 
 /* --- Farbmodus (Platzhalter) ---
@@ -525,7 +597,7 @@ a {
 @media (hover: hover) and (pointer: fine) {
   html:not(.cursor-aktiv) a:hover:not(.serien-link):not(.wortmarke) {
     background-color: var(--farbe-text);
-    color: var(--farbe-hintergrund);
+    color: var(--farbe-grund);
     text-decoration: none;
   }
 }

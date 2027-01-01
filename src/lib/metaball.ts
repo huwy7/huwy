@@ -51,23 +51,32 @@ function zuordnen(jetzt: Tropfen[], form: Form): Tropfen[] {
 // Kanten einer Zelle: 0 oben, 1 rechts, 2 unten, 3 links (Marching Squares).
 const FAELLE = [[], [3, 0], [0, 1], [3, 1], [1, 2], [3, 0, 1, 2], [0, 2], [3, 2], [2, 3], [2, 0], [0, 1, 2, 3], [2, 1], [1, 3], [1, 0], [0, 3], []];
 
-/** Umriss als SVG-Pfad. Das Feld ist 100 x 100, der Auftakt (auftakt.ts) gibt ein eigenes vor. */
+/** Umriss als SVG-Pfad. Das Feld ist 100 x 100, der Einstieg (honig.ts) gibt ein eigenes vor. */
 export function umriss(tropfen: Tropfen[], k: number, schritt: number, breite = 100, hoehe = 100): string {
   const n = Math.round(breite / schritt) + 1;
   const zeilen = Math.round(hoehe / schritt) + 1;
   const feld = new Float32Array(n * zeilen);
-  const sichtbar = tropfen.filter((t) => t[4] > UNSICHTBAR + 1);
-  for (let j = 0; j < zeilen; j++)
-    for (let i = 0; i < n; i++) {
-      if (!i || !j || i === n - 1 || j === zeilen - 1) { feld[j * n + i] = 5; continue; }
-      let summe = 0;
-      for (const [x1, y1, x2, y2, r] of sichtbar) {
-        const dx = x2 - x1, dy = y2 - y1, q = dx * dx + dy * dy;
+  // Jeder Tropfen zählt nur in seiner Umgebung, weiter weg ist sein Anteil unsichtbar klein.
+  for (const [x1, y1, x2, y2, r] of tropfen) {
+    const weite = r + 7 * k;
+    if (r <= UNSICHTBAR + 1 || weite <= 0) continue;
+    const dx = x2 - x1, dy = y2 - y1, q = dx * dx + dy * dy;
+    const i1 = Math.min(n - 2, Math.floor((Math.max(x1, x2) + weite) / schritt));
+    const j1 = Math.min(zeilen - 2, Math.floor((Math.max(y1, y2) + weite) / schritt));
+    const i0 = Math.max(1, Math.ceil((Math.min(x1, x2) - weite) / schritt));
+    for (let j = Math.max(1, Math.ceil((Math.min(y1, y2) - weite) / schritt)); j <= j1; j++)
+      for (let i = i0; i <= i1; i++) {
         const px = i * schritt - x1, py = j * schritt - y1;
         const t = q > 1e-4 ? Math.max(0, Math.min(1, (px * dx + py * dy) / q)) : 0;
-        summe += Math.exp((r - Math.hypot(px - t * dx, py - t * dy)) / k);
+        const ax = px - t * dx, ay = py - t * dy;
+        feld[j * n + i]! += Math.exp((r - Math.sqrt(ax * ax + ay * ay)) / k);
       }
-      feld[j * n + i] = summe > 0 ? -k * Math.log(summe) : 99;
+  }
+  for (let j = 0; j < zeilen; j++)
+    for (let i = 0; i < n; i++) {
+      const o = j * n + i;
+      const rand = !i || !j || i === n - 1 || j === zeilen - 1;
+      feld[o] = rand ? 5 : feld[o]! > 0 ? -k * Math.log(feld[o]!) : 99;
     }
   const weiter = new Map<number, number>();
   const punkte = new Map<number, [number, number]>();

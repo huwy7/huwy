@@ -5,7 +5,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
 import Menuband from '../components/Menuband.astro';
-import Auftakt from '../components/Auftakt.astro';
+import Einstieg from '../components/Einstieg.astro';
 import { FRUEH } from '../lib/frueh.js';
 import torBild from '../assets/tor.jpeg';
 
@@ -30,6 +30,8 @@ interface Props {
   // Abweichende Kanonik. Die beiden Portfolio-Startseiten zeigen denselben
   // Inhalt wie die Seite ihrer ersten Serie und verweisen darum dorthin.
   kanonisch?: string;
+  /** Bildschirmhoher Einstieg über dem Inhalt: das grosse Wort, eine Angabe je Zeile. */
+  einstieg?: string[];
 }
 
 const {
@@ -41,6 +43,7 @@ const {
   band = true,
   aktiv,
   kanonisch: kanonischProp,
+  einstieg,
 } = Astro.props;
 
 // Alle internen Ziele über die Astro-Basis aufbauen, damit die /feature-Vorschau
@@ -110,8 +113,9 @@ const name = 'nicolas huwyler - portfolio';
       </form>
     </div>
 
-    {/* Auftakt nach dem Tor (Versuch auf feature). Den Text hier umstellen. */}
-    {!farbe && vollhoehe && <Auftakt zeilen={['nicolas', 'huwyler']} />}
+    {/* Einstieg über den Fotos (Versuch auf feature). Steht VOR der Kopfzeile: die ist
+        sticky und kommt so erst mit den Fotos ins Bild. */}
+    {einstieg && <Einstieg zeilen={einstieg} />}
 
     <!-- Kopfzeile: Modus-Umschalter und Seitenwechsel. Reihenfolge gespiegelt je
          Modus (düster: Wechsel links / Umschalter rechts; farbig umgekehrt).
@@ -137,7 +141,7 @@ const name = 'nicolas huwyler - portfolio';
     {/* Inhalt und Menüband liegen nebeneinander. Das Band ist ein GESCHWISTER
         des Inhalts, kein Teil davon: so steht es auf jeder Seite an derselben
         Stelle, und der Inhalt muss nichts davon wissen. */}
-    <div class:list={['rumpf', { 'rumpf--band': band }]}>
+    <div id="fotos" class:list={['rumpf', { 'rumpf--band': band }]}>
       <main class:list={['inhalt', { 'inhalt--voll': vollhoehe }]}>
         <slot />
       </main>

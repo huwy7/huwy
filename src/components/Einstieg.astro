@@ -1,0 +1,94 @@
+---
+// Einstieg der Startseite (Versuch auf feature): der Name bildschirmfüllend, Tinte tropft
+// dauernd und zäh wie Honig hindurch. Die Fotos kommen darunter, beim Scrollen.
+// Eingesetzt über die Angabe `einstieg` in Basis.astro, nur von pages/index.astro.
+//
+// Bewegt sich nur, solange er zu sehen ist: nicht hinter dem Tor, nicht weggescrollt, nicht
+// im Vollbild, nicht in einem versteckten Tab. Bei reduzierter Bewegung ein stehendes Bild.
+// Tempo und Menge der Tinte: src/lib/honig.ts.
+interface Props {
+  /** Was gross steht, eine Angabe je Zeile. */
+  zeilen: string[];
+}
+const { zeilen } = Astro.props;
+---
+
+<div class="einstieg" data-zeilen={JSON.stringify(zeilen)}>
+  <canvas class="einstieg-flaeche" aria-hidden="true"></canvas>
+  <a class="einstieg-weiter druck-box" href="#fotos">Fotos ↓</a>
+</div>
+
+<script>
+  import { starteHonig } from '../lib/honig';
+
+  const einstieg = document.querySelector<HTMLElement>('.einstieg');
+  const flaeche = einstieg?.querySelector('canvas');
+  if (einstieg && flaeche) {
+    const wurzel = document.documentElement;
+    const tor = document.getElementById('tor');
+    const ruhig = matchMedia('(prefers-reduced-motion: reduce)');
+    let imBild = true;
+
+    const pruefen = starteHonig(
+      flaeche,
+      JSON.parse(einstieg.dataset.zeilen ?? '[]'),
+      () => !ruhig.matches,
+      () =>
+        imBild && !document.hidden && !ruhig.matches && !location.hash.startsWith('#lb-') &&
+        (wurzel.dataset.tor === 'auf' || !!tor?.classList.contains('tor--zu')),
+    );
+    // Ein Pixel enger: genau anliegend (ganz weggescrollt) gälte sonst noch als sichtbar.
+    new IntersectionObserver(([e]) => { imBild = !!e?.isIntersecting; pruefen(); }, { rootMargin: '-1px' }).observe(einstieg);
+    if (tor) new MutationObserver(pruefen).observe(tor, { attributes: true, attributeFilter: ['class'] });
+    addEventListener('hashchange', pruefen);
+    document.addEventListener('visibilitychange', pruefen);
+    ruhig.addEventListener('change', pruefen);
+
+    // Weich hinunter statt Sprung, ohne #fotos in der Adresse zu hinterlassen.
+    einstieg.querySelector('a')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      scrollTo({ top: einstieg.offsetHeight, behavior: ruhig.matches ? 'instant' : 'smooth' });
+    });
+  }
+</script>
+
+<style>
+  .einstieg {
+    position: relative;
+    flex: none;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .einstieg-flaeche {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    font-family: var(--schrift-display);
+  }
+  /* Kehrt sich um, wenn Tinte dahinter durchläuft. */
+  .einstieg-weiter {
+    position: absolute;
+    inset-block-end: var(--abstand-32);
+    inset-inline-end: var(--rand);
+    font-family: var(--schrift-klein);
+    font-size: var(--nav-groesse);
+    line-height: var(--zeilenhoehe-1-4);
+    color: var(--tinte);
+    text-decoration: none;
+    mix-blend-mode: difference;
+  }
+  /* Hinter dem geschlossenen Tor unsichtbar wie der übrige Inhalt (Basis.astro), er steht
+     aber schon da, sobald das Tor wegblendet. */
+  :global(html:not([data-tor='auf']) #tor:not(.tor--zu)) ~ .einstieg {
+    visibility: hidden;
+  }
+  /* Ohne JavaScript gibt es kein Bild, dann beginnt die Seite gleich mit den Fotos. */
+  @media (scripting: none) {
+    .einstieg {
+      display: none;
+    }
+  }
+</style>

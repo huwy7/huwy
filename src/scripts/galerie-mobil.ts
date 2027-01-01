@@ -240,9 +240,11 @@ export function starteMobileGalerie(): void {
     }
 
     // 5. Erste Serie: sie soll ohne Scrollen bereits mittig stehen. Der nötige
-    //    Abstand ergibt sich aus ihrer gemessenen Lage im Dokument.
+    //    Abstand ergibt sich aus ihrer gemessenen Lage im Dokument. Liegt ein Einstieg
+    //    darüber (Einstieg.astro), zählt die Lage ab dessen Unterkante.
     const erste = serien[0];
-    const obenIst = erste.el.getBoundingClientRect().top + window.scrollY;
+    const einstieg = document.querySelector<HTMLElement>('.einstieg')?.offsetHeight ?? 0;
+    const obenIst = erste.el.getBoundingClientRect().top + window.scrollY - einstieg;
     const obenSoll = sicht / 2 - hoehen[0] / 2;
     if (obenSoll > obenIst) erste.el.style.marginBlockStart = `${Math.ceil(obenSoll - obenIst)}px`;
   };

@@ -14,6 +14,12 @@ const ABSTAND = 11;
 /** Feinheit der Kanten: kleiner = glatter, aber mehr Rechnen. */
 const RASTER = 1.2;
 const RAND = 14;
+/** Höchstens so viele Bildpunkte zeichnen, sonst ruckeln grosse Bildschirme. */
+const PUNKTE = 3_500_000;
+/** Braucht ein Bild länger als das (Millisekunden), gilt es als zu langsam ... */
+const ZU_LANGSAM = 110;
+/** ... und nach so vielen davon bricht der Auftakt ab und zeigt die Fotos. */
+const GEDULD = 4;
 
 /** Immer dieselben «Zufallszahlen» zwischen 0 und 1, damit der Lauf jedes Mal gleich ist. */
 const wurf = (n: number): number => {
@@ -54,8 +60,11 @@ export function spieleAuftakt(
     if (vorbei) return;
     vorbei = true;
     cancelAnimationFrame(lauf);
+    clearTimeout(notbremse);
     fertig();
   };
+  // Die Fotos dürfen nie hinter dem Auftakt hängen bleiben, egal was passiert.
+  const notbremse = setTimeout(ende, (WARTEN + LAUFEN + ABLAUFEN) * 1000 + 300);
   if (!stift) {
     ende();
     return ende;
@@ -69,9 +78,9 @@ export function spieleAuftakt(
   let b = 0, h = 0, rand = 0;
   let satz: { text: string; schrift: string; x: number; y: number }[] = [];
   const messen = (): void => {
-    const dichte = Math.min(2, devicePixelRatio || 1);
     b = flaeche.clientWidth;
     h = flaeche.clientHeight;
+    const dichte = Math.min(2, devicePixelRatio || 1, Math.sqrt(PUNKTE / Math.max(1, b * h)));
     flaeche.width = Math.round(b * dichte);
     flaeche.height = Math.round(h * dichte);
     stift.setTransform(dichte, 0, 0, dichte, 0, 0);
@@ -139,18 +148,22 @@ export function spieleAuftakt(
     stift.restore();
   };
 
-  let uhr = 0;
-  let zuletzt = performance.now();
+  // Echte Zeit: auf einem langsamen Gerät springt die Tinte, sie dauert nicht länger.
+  const start = performance.now();
+  let zuletzt = start;
+  let langsam = 0;
   const bild = (zeit: number): void => {
-    // Stockt das Gerät, läuft der Auftakt höchstens etwas länger, er springt nicht.
-    uhr += Math.min(0.05, Math.max(0, (zeit - zuletzt) / 1000));
+    if (zeit - zuletzt > ZU_LANGSAM) langsam++;
     zuletzt = zeit;
-    if (uhr >= WARTEN + LAUFEN + ABLAUFEN) return ende();
-    malen(uhr);
+    const uhr = Math.max(0, (zeit - start) / 1000);
+    if (langsam >= GEDULD || uhr >= WARTEN + LAUFEN + ABLAUFEN) return ende();
+    try {
+      malen(uhr);
+    } catch {
+      return ende();
+    }
     lauf = requestAnimationFrame(bild);
   };
-  messen();
-  malen(0);
   lauf = requestAnimationFrame(bild);
   return ende;
 }

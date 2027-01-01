@@ -41,7 +41,10 @@ const { zeilen } = Astro.props;
       const { signal } = aus;
       const beenden = spieleAuftakt(buehne, flaeche, zeilen, () => {
         aus.abort();
-        buehne.remove();
+        // Noch kurz unsichtbar stehen lassen: der zweite Klick eines Doppelklicks soll
+        // nicht auf dem Foto landen und das Vollbild öffnen.
+        buehne.classList.add('auftakt--aus');
+        setTimeout(() => buehne.remove(), 450);
       });
       buehne.addEventListener('click', beenden, { signal });
       addEventListener('wheel', beenden, { signal, passive: true });
@@ -80,6 +83,9 @@ const { zeilen } = Astro.props;
   }
   .auftakt--frei::before {
     display: none;
+  }
+  .auftakt--aus {
+    opacity: 0;
   }
   .auftakt canvas {
     position: absolute;

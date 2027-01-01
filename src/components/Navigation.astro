@@ -13,13 +13,8 @@
 //      zeigt, auf der man ohnehin steht, hat keine Funktion — vorher standen
 //      beide nebeneinander und einer davon war immer tot.
 //
-// Auf der düsteren Seite steht vor dem Umschalter ein kleiner Mond, der bei Hover und
-// Fokus zur Sonne zerfliesst (MetaballIcon.astro, Versuch auf feature).
-//
 // `teil` wählt aus, welcher der beiden gerendert wird. Die Kopfzeile braucht
 // beide nebeneinander, das Menüband setzt sie an zwei verschiedene Stellen.
-import MetaballIcon from './MetaballIcon.astro';
-
 interface Props {
   modus?: 'duester' | 'farbe';
   /** 'umschalter' | 'seitenwechsel' | 'beide' (Vorgabe) */
@@ -60,7 +55,7 @@ const zeigeWechsel = teil === 'seitenwechsel' || teil === 'beide';
 {
   zeigeUmschalter && (
     <a class:list={['nav-knopf', 'nav-umschalter', 'druck-box', klasse]} href={switchZiel}>
-      {!farbe && <MetaballIcon form="mond" class="nav-icon" />}{switchLabel}
+      {switchLabel}
     </a>
   )
 }
@@ -89,17 +84,6 @@ const zeigeWechsel = teil === 'seitenwechsel' || teil === 'beide';
     text-decoration: none;
     /* Bricht nicht mitten im Wort um. */
     white-space: nowrap;
-  }
-
-  /* Mond vor dem Umschalter. Er hängt an der Schriftgrösse des Knopfs. Die negativen
-     Aussenabstände nehmen ihm die Zeilenhöhe (sonst rückte die Zeile) und den leeren
-     Rand des Icon-Felds links, damit die Sonne bündig mit der Liste darunter steht. */
-  .nav-knopf :global(.nav-icon) {
-    display: inline-block;
-    width: 1.5em;
-    height: 1.5em;
-    margin: -0.5em 0.15em -0.5em -0.22em;
-    vertical-align: 0.15em;
   }
 
   /* Mobil kann der lange spanische Umschalter zweizeilig werden — dann bündig an

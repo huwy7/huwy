@@ -16,10 +16,10 @@ Geprüft am Code, 25.12.2026. Ältere Abschnitte in `docs/01-spezifikation.md` u
 - **Pflege der Bilder:** eigenes Werkzeug unter `/admin`. Sveltia ist nur Rückfall
   unter `/admin/cms`, der Login-Dienst dazu liegt in `huwy7/sveltia-cms-auth`.
 - **JavaScript gibt es an vier Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild und
-  die Metaball-Icons (Versuch auf feature).
-- **Versuch auf feature, Xerox-Look:** Der Grund der düsteren Seite ist umschaltbar
-  (`beton` oder `nacht`), nur in `src/lib/grund.ts`. Space Mono trägt dort das Kleine.
-  Gilt erst als entschieden, wenn es der Betreiber nach `main` übernimmt.
+  das Metaball-Kreuz im Vollbild (Versuch auf feature).
+- **Versuch auf feature:** Space Mono trägt auf der düsteren Seite das Kleine, das ✕ im
+  Vollbild ist ein Metaball-Kreuz. Ein Beton-Grund sowie Mond und Sonne am Umschalter
+  wurden ausprobiert und verworfen, nicht wieder vorschlagen.
 - **Schriften:** Anton und Space Mono (düster), Caprasimo (farbig), Commit Mono nur am Tor.
 - **Offene Wünsche:** `docs/feature-checkliste.md`.
 
@@ -153,9 +153,9 @@ eigenmächtig ersetzen.
 2. **Kein React, Vue, Svelte, Solid, keine Astro-Islands.** Die ausgelieferte Seite
    enthält grundsätzlich kein clientseitiges JavaScript. **Erlaubte Ausnahmen**, alle
    als eigenes Vanilla-Skript ohne Framework: Cursor (Abschnitt 4a), Zugangs-Tor und
-   Galerie/Vollbild, dazu die **Metaball-Icons** (Versuch auf feature, vom Betreiber
-   erlaubt): ✕ im Vollbild und Mond am Umschalter, nur düster, Bewegung nur beim
-   Wechsel (`src/lib/metaball.ts`). Weitere nur nach Rückfrage.
+   Galerie/Vollbild, dazu das **Metaball-Kreuz** (Versuch auf feature, vom Betreiber
+   erlaubt): nur das ✕ im Vollbild, nur düster, Bewegung nur beim Öffnen und
+   Schliessen (`src/lib/metaball.ts`). Weitere nur nach Rückfrage.
 3. **Jedes Bild läuft über `astro:assets`.** Nie ein rohes `<img src="/foto.jpg">`.
 4. **Alt-Text ist optional (Entscheidung des Betreibers).** Das `alt`-Feld ist
    **kein Pflichtfeld** mehr — weder im CMS noch im Schema. Ist es gefüllt, wird der

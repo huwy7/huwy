@@ -10,27 +10,9 @@ const ZUSATZ = 2.4;
 const ANZAHL = 9;
 const UNSICHTBAR = -16;
 
-const sonne: Tropfen[] = [[50, 50, 50, 50, 12]];
-for (let i = 0; i < 8; i++) {
-  const w = (i / 8) * 2 * Math.PI;
-  const x = 50 + 30 * Math.cos(w);
-  const y = 50 + 30 * Math.sin(w);
-  sonne.push([x, y, x, y, 4.5]);
-}
-const mond: Tropfen[] = [];
-for (let i = 0; i < 8; i++) {
-  const p = (n: number): [number, number] => {
-    const w = ((62 + n * 29.5) * Math.PI) / 180;
-    return [62 + 25 * Math.cos(w), 50 + 25 * Math.sin(w)];
-  };
-  mond.push([...p(i + 0.22), ...p(i + 0.78), 1.5 + 7.5 * Math.sin(((i + 0.5) / 8) * Math.PI)]);
-}
-
 export const FORMEN = {
   tropfen: [[50, 50, 50, 50, 11]] as Tropfen[],
   kreuz: [[30, 30, 70, 70, 6.5], [70, 30, 30, 70, 6.5]] as Tropfen[],
-  sonne,
-  mond,
 };
 export type Form = keyof typeof FORMEN;
 

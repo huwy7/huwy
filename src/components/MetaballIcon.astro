@@ -1,69 +1,43 @@
 ---
-import { metaballPfad, type Form } from '../lib/metaball';
+import { metaballPfad } from '../lib/metaball';
 
-// Ein flüssiges Icon (Versuch auf feature). Genau zwei Stellen, nur auf der düsteren
-// Seite, mehr sind nicht vorgesehen:
-//   kreuz  Schliessen im Vollbild (Serie.astro), wächst beim Öffnen aus einem Tropfen
-//   mond   Umschalter zur Farbseite (Navigation.astro), wird bei Hover und Fokus Sonne
+// Flüssiges Kreuz zum Schliessen des Vollbilds (Serie.astro, Versuch auf feature). Nur auf
+// der düsteren Seite. Beim Öffnen wächst es aus einem Tropfen.
 //
-// Der Pfad entsteht beim Bauen und steht fertig im HTML: ohne JavaScript ist das Icon
+// Der Pfad entsteht beim Bauen und steht fertig im HTML: ohne JavaScript ist das Kreuz
 // da, es bewegt sich nur nicht. Farbe und Grösse kommen vom Ort (currentColor, CSS dort).
-// Die Beschriftung trägt der Knopf oder Link, das Icon ist für Screenreader unsichtbar.
+// Die Beschriftung trägt der Knopf, das Icon ist für Screenreader unsichtbar.
 interface Props {
-  form: Extract<Form, 'kreuz' | 'mond'>;
   class?: string;
 }
-const { form, class: klasse } = Astro.props;
+const { class: klasse } = Astro.props;
 ---
 
 <svg
   class:list={['metaball', klasse]}
-  data-metaball={form}
   viewBox="0 0 100 100"
   fill="currentColor"
   aria-hidden="true"
   focusable="false"
 >
-  <path d={metaballPfad(form)}></path>
+  <path d={metaballPfad('kreuz')}></path>
 </svg>
 
 <script>
   import { metaball, metaballPfad, type Form } from '../lib/metaball';
 
-  // Bewegt sich nur beim Wechsel der Form, sonst läuft nichts.
-  for (const svg of document.querySelectorAll<SVGSVGElement>('svg[data-metaball]')) {
-    const pfad = svg.querySelector('path');
+  // Jede Serie hat ihr eigenes Vollbild. Bewegt wird nur beim Öffnen und Schliessen.
+  for (const vollbild of document.querySelectorAll('.lightbox')) {
+    const pfad = vollbild.querySelector<SVGPathElement>('svg.metaball path');
     if (!pfad) continue;
 
-    // Welche Form gilt gerade? Gefragt wird der Zustand der Seite, nicht das Ereignis:
-    // so stimmt das Icon auch nach „Zurück" im Browser.
-    let soll: () => Form;
-    let wechsel: (aktualisiere: () => void) => void;
-
-    if (svg.dataset.metaball === 'kreuz') {
-      const vollbild = svg.closest('.lightbox');
-      if (!vollbild) continue;
-      soll = () => (location.hash === `#${vollbild.id}` ? 'kreuz' : 'tropfen');
-      wechsel = (a) => addEventListener('hashchange', a);
-    } else {
-      const link = svg.closest('a');
-      if (!link) continue;
-      // Auf Touch gibt es keinen Hover, dort bleibt es beim Mond.
-      const zeiger = matchMedia('(hover: hover)');
-      soll = () =>
-        (zeiger.matches && link.matches(':hover')) || link.matches(':focus-visible')
-          ? 'sonne'
-          : 'mond';
-      wechsel = (a) => {
-        for (const e of ['pointerenter', 'pointerleave', 'focus', 'blur']) link.addEventListener(e, a);
-        addEventListener('pageshow', a);
-      };
-    }
-
+    // Gefragt wird der Zustand der Seite, nicht der Klick: so stimmt das Kreuz auch
+    // nach „Zurück" im Browser.
+    const soll = (): Form => (location.hash === `#${vollbild.id}` ? 'kreuz' : 'tropfen');
     let ist = soll();
     pfad.setAttribute('d', metaballPfad(ist));
     const morph = metaball(pfad, ist);
-    wechsel(() => {
+    addEventListener('hashchange', () => {
       const neu = soll();
       if (neu === ist) return;
       ist = neu;

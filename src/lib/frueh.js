@@ -10,6 +10,11 @@ export const FRUEH = `
 try {
   if (sessionStorage.getItem('tor') === 'auf') document.documentElement.dataset.tor = 'auf';
 } catch (e) {}
+// Beim Öffnen nie direkt ins Vollbild: steht noch #lb-... in der Adresse (neu geladen,
+// Tab wiederhergestellt, Link kopiert), sähe man zuerst nur eine weisse Fläche.
+if (location.hash.indexOf('#lb-') === 0) {
+  history.replaceState(null, '', location.pathname + location.search);
+}
 // Seite immer zuoberst öffnen, auch aus dem bfcache.
 try {
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';

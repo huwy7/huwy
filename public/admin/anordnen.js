@@ -20,6 +20,8 @@
   - Speichern ist EIN atomarer Commit (Git-Data-API: Baum + Commit + Ref-Update).
 */
 
+import { ohneStandort } from './metadaten.js';
+
 const REPO = 'huwy7/huwy';
 const API = 'https://api.github.com';
 
@@ -934,9 +936,18 @@ const poolLoeschen = (kachel) => {
 const DATEI_OK = /\.(jpe?g|png|webp)$/i;
 const POOL_DIR = 'src/assets/pool';
 
+const MAX_MB = 40;
+
 // Datei als Base64 (in Blöcken, damit auch grosse Fotos nicht den Stack sprengen).
+// Vorher: Inhalt prüfen, Standort und Seriennummern entfernen (metadaten.js).
 const alsBase64 = async (file) => {
-  const bytes = new Uint8Array(await file.arrayBuffer());
+  if (file.size > MAX_MB * 1024 * 1024) throw new Error(`${file.name} ist grösser als ${MAX_MB} MB`);
+  let bytes;
+  try {
+    bytes = ohneStandort(new Uint8Array(await file.arrayBuffer()));
+  } catch (err) {
+    throw new Error(`${file.name}: ${err.message}`);
+  }
   let bin = '';
   const chunk = 0x8000;
   for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
@@ -1037,6 +1048,19 @@ const initEinstellungen = () => {
   });
 };
 
+// Abmelden: alles löschen, was diese Website auf dem Gerät gespeichert hat (Token,
+// Branch, Tor und auch die Anmeldung im Rückfall-CMS, das denselben Speicher nutzt).
+const abmelden = async () => {
+  if (!confirm('Abmelden und alle gespeicherten Daten dieser Website auf diesem Gerät löschen?')) return;
+  state.token = '';
+  state.snapshot = ''; // keine Rückfrage wegen ungespeicherter Änderungen
+  localStorage.clear();
+  sessionStorage.clear();
+  const datenbanken = (await indexedDB.databases?.()) ?? [];
+  for (const d of datenbanken) indexedDB.deleteDatabase(d.name);
+  location.reload();
+};
+
 // ---------------------------------------------------------------------------
 // Start
 // ---------------------------------------------------------------------------
@@ -1050,6 +1074,7 @@ window.addEventListener('beforeunload', (e) => {
 initEinstellungen();
 $('#neuladen').addEventListener('click', () => laden().catch((e) => setzeStatus('Fehler: ' + e.message, 'fehler')));
 $('#speichern').addEventListener('click', speichern);
+$('#abmelden').addEventListener('click', abmelden);
 $('#hochladen').addEventListener('click', () => $('#datei').click());
 $('#datei').addEventListener('change', (e) => {
   hochladen(e.target.files);

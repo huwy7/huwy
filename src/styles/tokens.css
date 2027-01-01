@@ -10,10 +10,6 @@
   --farbe-hintergrund: #0d0d0d; /* near-black, dazu Korn (global.css body::before) */
   --farbe-text: #ececec; /* hell, nicht rein weiss */
   --farbe-text-leise: #8a8a8a; /* AA-tauglich auf Dunkel */
-  /* Tintenregen (Versuch auf feature, Tropfen.astro). Bewusst grauer als das
-     Passepartout (#ededed), damit sich Tropfen und Rahmen unterscheiden. */
-  --tinte: #cbc9c3;
-  --tinte-gegen: #0b0a0a; /* Schrift auf Tinte */
   --farbe-linie: #2a2a2a;
   --farbe-platzhalter: #8f8f8f; /* neutrales Grau für Platzhalterflächen — auf
      dunklem wie hellem Grund sichtbar (Bild-Platzhalter, About-Seiten) */

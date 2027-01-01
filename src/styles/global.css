@@ -157,32 +157,6 @@ body::after {
   opacity: var(--korn-staerke);
 }
 
-/* --- Tintenregen (Versuch auf feature) ---
-   data-regen steht nur auf Startseite und Serien der düsteren Seite. Ebenen von
-   hinten: verwischter Hund -3, Korn -2, Tinte -1 (Tropfen.astro), dann der Inhalt. */
-:root[data-regen] body::before {
-  z-index: -3;
-}
-:root[data-regen] body::after {
-  z-index: -2;
-}
-/* Titel und Jahr kehren sich über der Tinte um: gleiche Farbe wie die Tinte, als
-   Differenz gerechnet. Das geht nur, solange kein Element darüber eine eigene Ebene
-   bildet (z-index mit Position, opacity, transform, filter, isolation). */
-:root[data-regen] .serie-kopf {
-  color: var(--tinte);
-  mix-blend-mode: difference;
-}
-/* Handy: die Kopfzeile ist die Lache, aus der die Tinte läuft. Die Token gelten nur
-   in der Kopfzeile, damit Schrift und Fokusring mitziehen. */
-@media (max-width: 768px) {
-  :root[data-regen] .kopf {
-    --farbe-text: var(--tinte-gegen);
-    --kopf-schleier: none;
-    background-color: var(--tinte);
-  }
-}
-
 /* --- Farbmodus (Platzhalter) ---
    Vorerst nur strukturell: leicht warmer, dunkler Grund ohne den Hund-Blur. Der
    finale warme/sonnige, verwaschene Look (eigenes Bild + Palette) kommt später —

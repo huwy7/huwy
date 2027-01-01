@@ -1,6 +1,6 @@
 ---
 import Serie from './Serie.astro';
-import type { SerieMitBildern } from '../lib/serien';
+import type { Modus, SerieMitBildern } from '../lib/serien';
 
 // Die Bühne der Portfolio-Seiten. Das Menü steckt NICHT mehr hier, sondern im
 // Menüband (Menuband.astro), das auf jeder Seite über das Grundgerüst kommt.
@@ -21,8 +21,9 @@ interface Props {
   serien: SerieMitBildern[];
   /** Slug der Serie, die auf dem Desktop gezeigt wird. */
   aktiv: string;
+  modus?: Modus;
 }
-const { serien, aktiv } = Astro.props;
+const { serien, aktiv, modus = 'duester' } = Astro.props;
 ---
 
 <div class="galerie">
@@ -33,6 +34,7 @@ const { serien, aktiv } = Astro.props;
         titel={s.titel}
         jahr={s.jahr}
         bilder={s.bilder}
+        modus={modus}
         class:list={{ 'ist-aktiv': s.slug === aktiv }}
       />
     ))

@@ -1,8 +1,10 @@
 ---
 import Bild from './Bild.astro';
+import MetaballIcon from './MetaballIcon.astro';
 import type { ImageMetadata } from 'astro';
 import type { Aufnahmedaten } from '../lib/exif';
 import { zielVerhaeltnis } from '../lib/format';
+import type { Modus } from '../lib/serien';
 
 // Eine Serie als inline-Karussell (kein Untermenü): die Bilder liegen nebeneinander
 // in einem horizontalen scroll-snap-Streifen; man wischt/blättert direkt auf der
@@ -27,8 +29,10 @@ interface Props {
   titel: string;
   jahr: number;
   bilder: { bild: ImageMetadata; daten?: Aufnahmedaten }[];
+  /** Die Farbseite behält das ✕ aus ihrer Schrift, düster ist es ein Metaball-Icon. */
+  modus?: Modus;
 }
-const { slug, titel, jahr, bilder, class: klasse } = Astro.props;
+const { slug, titel, jahr, bilder, class: klasse, modus = 'duester' } = Astro.props;
 const n = bilder.length;
 
 const breiten = [640, 960, 1280, 1600, 2000];
@@ -153,7 +157,7 @@ const breiten = [640, 960, 1280, 1600, 2000];
         </>
       )
     }
-    <button class="lightbox-x druck-box" type="button" aria-label="Schliessen">×</button>
+    <button class="lightbox-x druck-box" type="button" aria-label="Schliessen">{modus === 'farbe' ? '×' : <MetaballIcon form="kreuz" class="lightbox-icon" />}</button>
   </div>
 </section>
 
@@ -777,6 +781,12 @@ const breiten = [640, 960, 1280, 1600, 2000];
     /* Gegenfarbe zur Vollbild-Fläche (die trägt --farbe-rahmen). Auf der düsteren
        Seite ist das die dunkle Grundfarbe. */
     color: var(--farbe-hintergrund);
+  }
+  /* Metaball-Kreuz (nur düster). Das Kreuz füllt rund die Hälfte seines Felds,
+     sichtbar sind also etwa 21px. */
+  .lightbox-x :global(.lightbox-icon) {
+    width: var(--vollbild-x);
+    height: var(--vollbild-x);
   }
   /* Farbseite: dort ist die Vollbild-Fläche der warme Grundton, also nimmt das ✕
      das Rotbraun der Seite — dieselbe Farbe wie jede andere Beschriftung.

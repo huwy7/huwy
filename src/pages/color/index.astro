@@ -20,5 +20,5 @@ const erste = serien[0];
   kanonisch={erste ? serieUrl('farbe', erste.slug) : undefined}
 >
   <h1 class="visuell-versteckt">nicolas huwyler - portfolio — color</h1>
-  <Galerie serien={serien} aktiv={erste?.slug ?? ''} />
+  <Galerie modus="farbe" serien={serien} aktiv={erste?.slug ?? ''} />
 </Basis>

@@ -135,6 +135,8 @@
      Anton nur 10×9px (nachgemessen) — auf der düsteren Seite wirkte das ✕ dadurch
      spürbar kleiner. Anton bei 40px kommt auf 14×13px und damit auf dieselbe
      optische Grösse. Der Farbmodus setzt den Token in global.css zurück auf 28px.
+     Seit dem Metaball-Kreuz (Versuch auf feature) ist der Wert auf der düsteren Seite
+     die Kantenlänge des Icon-Felds, auf der Farbseite weiter die Schriftgrösse.
      Wer die Display-Schrift wechselt: diesen Wert neu ausmessen, nicht raten. */
   --vollbild-x: var(--groesse-40);
 

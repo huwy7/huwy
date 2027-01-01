@@ -85,6 +85,16 @@ const serien = await ladeSerien(modus);
       flex: none;
     }
 
+    /* Mit dem Mond davor (nur düster) ist der Umschalter breiter und liefe in schmalen
+       Fenstern rechts hinaus. Er darf den Innenrand mitbenutzen und bricht erst um,
+       wenn auch der nicht reicht (unter rund 1080px). */
+    :root[data-modus='duester'] .menu-kopf {
+      margin-inline-end: calc(var(--abstand-16) - var(--menu-innenrand));
+    }
+    :root[data-modus='duester'] .menu-kopf :global(.nav-umschalter) {
+      white-space: normal;
+    }
+
     /* Die Serienliste nimmt den ganzen Rest und zentriert sich darin. Scrollt
        für sich, falls einmal mehr Serien da sind, als ins Band passen — dann
        läuft die Liste über, nicht die Seite. */

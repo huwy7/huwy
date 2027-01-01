@@ -10,9 +10,8 @@ verlangt — innerhalb eines Besuchs kann man aber zwischen Start- und Seriensei
 wechseln, ohne ihn erneut einzugeben. Code ist als SHA-256-Hash im Skript
 hinterlegt (`Basis.astro`).
 
-**Platzhalter-Code:** `sesam`. Zum Ändern: neuen SHA-256-Hash bilden und `TOR_HASH`
-in `src/layouts/Basis.astro` ersetzen (oder mir den gewünschten Code sagen, ich
-tausche den Hash).
+**Code ändern:** neuen SHA-256-Hash bilden und `TOR_HASH` in `src/layouts/Basis.astro`
+und `public/admin/tor.js` ersetzen. Der Code selbst gehört nicht in dieses Repo.
 
 ## Bilder laden erst nach dem Entsperren
 

@@ -37,7 +37,8 @@ die Quelldateien statt der gebauten Seite. Quelle muss **GitHub Actions** sein.
   Pages-Infrastruktur dann mit.
 - GitHub Pages erlaubt **keine** benutzerdefinierten Header (anders als
   Cloudflare). Zusatz-Header wie `X-Frame-Options` lassen sich hier nicht setzen
-  — deshalb wurde die Cloudflare-Datei `public/_headers` entfernt.
+  — deshalb wurde die Cloudflare-Datei `public/_headers` entfernt. Die
+  Content-Security-Policy steht darum als `<meta>` in jeder Seite (`astro.config.mjs`).
 
 ## Vor dem Live-Gang noch offen
 

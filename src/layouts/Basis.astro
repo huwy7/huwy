@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
 import Menuband from '../components/Menuband.astro';
+import { FRUEH } from '../lib/frueh.js';
 import torBild from '../assets/tor.jpeg';
 
 interface Props {
@@ -95,26 +96,7 @@ const name = 'nicolas huwyler - portfolio';
     {ogBildAbsolut && <meta property="og:image" content={ogBildAbsolut} />}
     <meta name="twitter:card" content={ogBildAbsolut ? 'summary_large_image' : 'summary'} />
 
-    <script is:inline>
-      // Zugangs-Tor: in dieser Sitzung schon freigeschaltet? Dann sofort ausblenden
-      // (kein Aufblitzen). sessionStorage statt localStorage — die Freischaltung gilt
-      // nur für den aktuellen Besuch (Tab/Sitzung). Bei jedem neuen Aufruf der Seite
-      // wird der Code wieder verlangt.
-      try {
-        if (sessionStorage.getItem('tor') === 'auf') document.documentElement.dataset.tor = 'auf';
-      } catch (e) {}
-
-      // Seite immer zuoberst öffnen: die automatische Scroll-Wiederherstellung des
-      // Browsers abschalten und bei jedem Seitenaufruf (auch aus dem bfcache) nach
-      // oben scrollen. Reine Progressive Enhancement — ohne JS lädt die Seite wie
-      // gehabt, nur ohne diesen Reset.
-      try {
-        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-      } catch (e) {}
-      addEventListener('pageshow', function () {
-        window.scrollTo(0, 0);
-      });
-    </script>
+    <script is:inline set:html={FRUEH} />
   </head>
   <body style={bodyStil}>
     <!-- Zugangs-Tor (Platzhalter). ACHTUNG: kein echter Schutz auf einer statischen

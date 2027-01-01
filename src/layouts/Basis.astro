@@ -5,6 +5,7 @@ import '../styles/global.css';
 import { getImage } from 'astro:assets';
 import Navigation from '../components/Navigation.astro';
 import Menuband from '../components/Menuband.astro';
+import Tropfen from '../components/Tropfen.astro';
 import { FRUEH } from '../lib/frueh.js';
 import torBild from '../assets/tor.jpeg';
 
@@ -49,6 +50,9 @@ const {
 // Beschriftungen eigenständig — siehe components/Navigation.astro.
 const farbe = modus === 'farbe';
 
+// Tintenregen (Versuch auf feature): nur Startseite und Serien der düsteren Seite.
+const regen = !farbe && vollhoehe;
+
 // Hintergrund des Zugangs-Tors: das raue Schwarzweiss-Foto (grain, düster —
 // CLAUDE.md 1a) füllt den Bildschirm formatunabhängig (cover). Optimiert über
 // astro:assets zu AVIF/WebP; per image-set wählt der Browser das kleinste Format.
@@ -71,7 +75,7 @@ const name = 'nicolas huwyler - portfolio';
 ---
 
 <!doctype html>
-<html lang="de" data-modus={modus}>
+<html lang="de" data-modus={modus} data-regen={regen ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta
@@ -99,6 +103,7 @@ const name = 'nicolas huwyler - portfolio';
     <script is:inline set:html={FRUEH} />
   </head>
   <body style={bodyStil}>
+    {regen && <Tropfen />}
     <!-- Zugangs-Tor (Platzhalter). ACHTUNG: kein echter Schutz auf einer statischen
          Seite — nur eine sichtbare Sperre gegen zufällige Besucher. Siehe docs.
          --tor-bg steht auf <body>, damit auch der verwischte Seitenhintergrund

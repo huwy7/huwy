@@ -15,8 +15,8 @@ Geprüft am Code, 25.12.2026. Ältere Abschnitte in `docs/01-spezifikation.md` u
   `main` ist live, `feature` ist die Vorschau unter `/feature`.
 - **Pflege der Bilder:** eigenes Werkzeug unter `/admin`. Sveltia ist nur Rückfall
   unter `/admin/cms`, der Login-Dienst dazu liegt in `huwy7/sveltia-cms-auth`.
-- **JavaScript gibt es an vier Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild und
-  das Metaball-Kreuz im Vollbild (Versuch auf feature).
+- **JavaScript gibt es an fünf Stellen:** Cursor, Zugangs-Tor, Galerie/Vollbild,
+  das Metaball-Kreuz im Vollbild und der Tintenregen (beide Versuch auf feature).
 - **Versuch auf feature:** Space Mono trägt auf der düsteren Seite das Kleine, das ✕ im
   Vollbild ist ein Metaball-Kreuz. Ein Beton-Grund sowie Mond und Sonne am Umschalter
   wurden ausprobiert und verworfen, nicht wieder vorschlagen.
@@ -155,7 +155,10 @@ eigenmächtig ersetzen.
    als eigenes Vanilla-Skript ohne Framework: Cursor (Abschnitt 4a), Zugangs-Tor und
    Galerie/Vollbild, dazu das **Metaball-Kreuz** (Versuch auf feature, vom Betreiber
    erlaubt): nur das ✕ im Vollbild, nur düster, Bewegung nur beim Öffnen und
-   Schliessen (`src/lib/metaball.ts`). Weitere nur nach Rückfrage.
+   Schliessen (`src/lib/metaball.ts`). Ebenfalls erlaubt: der **Tintenregen** (Versuch
+   auf feature) hinter Titel und Fotos, nur Startseite und Serien der düsteren Seite
+   (`src/lib/tropfen.ts`). Er darf sich als Einziges dauernd bewegen, liegt nie über
+   Foto oder Rahmen und steht bei Vollbild, Tor und reduzierter Bewegung still. Weitere nur nach Rückfrage.
 3. **Jedes Bild läuft über `astro:assets`.** Nie ein rohes `<img src="/foto.jpg">`.
 4. **Alt-Text ist optional (Entscheidung des Betreibers).** Das `alt`-Feld ist
    **kein Pflichtfeld** mehr — weder im CMS noch im Schema. Ist es gefüllt, wird der

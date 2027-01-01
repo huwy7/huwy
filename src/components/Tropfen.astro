@@ -1,0 +1,33 @@
+---
+// Tintenregen hinter Titel und Fotos (Versuch auf feature). Nur auf den Portfolio-Seiten
+// der düsteren Seite, eingesetzt in Basis.astro. Tempo und Dichte: src/lib/tropfen.ts.
+---
+<canvas class="tropfen" aria-hidden="true"></canvas>
+<script>
+  import { starteTropfen } from '../lib/tropfen';
+  const flaeche = document.querySelector<HTMLCanvasElement>('canvas.tropfen');
+  if (flaeche)
+    starteTropfen(
+      flaeche,
+      () => document.documentElement.dataset.tor === 'auf' && !location.hash.startsWith('#lb-'),
+    );
+</script>
+<style>
+  .tropfen {
+    position: fixed;
+    inset-block-start: var(--header-hoehe);
+    inset-inline-start: 0;
+    z-index: -1;
+    width: 100%;
+    height: calc(100lvh - var(--header-hoehe));
+    pointer-events: none;
+    color: var(--tinte);
+  }
+  @media (min-width: 768px) {
+    .tropfen {
+      inset-block-start: 0;
+      height: 100lvh;
+      width: calc(100% - var(--menu-breite));
+    }
+  }
+</style>

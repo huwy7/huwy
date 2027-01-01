@@ -4,11 +4,11 @@
 import { FLUESSIG, umriss, type Tropfen } from './metaball';
 
 /** So lange steht das Wort allein (währenddessen blendet das Tor weg). */
-const WARTEN = 0.6;
+const WARTEN = 0.9;
 /** Die Tinte läuft durch die Schrift, bis alles bedeckt ist. */
-const LAUFEN = 1.7;
+const LAUFEN = 3.4;
 /** Die Tinte läuft ab und gibt die Seite frei. */
-const ABLAUFEN = 0.9;
+const ABLAUFEN = 1.3;
 /** Eine Tintenbahn je so viel Breite: kleiner = mehr Bahnen. */
 const ABSTAND = 11;
 /** Feinheit der Kanten: kleiner = glatter, aber mehr Rechnen. */
